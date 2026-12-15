@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El aula de las automatizaciones</title>
+<meta name="claude:search" content="Aula interactiva donde cada automatización de una fiscalía es un agente sentado en su banco, por etapa del ciclo de un dictamen. Al elegir un agente, pasa al pizarrón: qué hace, con qué herramienta, sus subprocesos paso a paso y su encaje en el marco institucional. Otras solapas comparan tiempos de la tarea hecha a mano y con IA, y muestran la matriz de verticales V1 a V5. Pizarrón verde, fondo oscuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal pero disruptivo: una clase, no un organigrama
+   IDEA un aula: cada automatización es un agente en su banco que pasa al pizarrón a explicar su tarea; al frente, la supervisión humana
+   PICTURE pizarrón verde con marco de madera que se escribe a tiza; debajo, el aula con 11 agentes en 5 filas por etapa
+   COLOUR fondo #0e1210, pared #141b17, pizarrón #0f3d26, verde MPF #008a3f, verde claro #68c185, madera #6b4528, tiza #f1f4ef
+   TYPE marca MPF: Helvetica Neue/Arial; Caveat solo para lo escrito a tiza
+   LAYOUT banda verde con título y contadores; solapas; pizarrón arriba y aula abajo; en teléfono todo en una columna */
+:root{--bg:#FFFFFF;--wall:#1B2228;--panel:#FFFFFF;--line:#DFE3E6;--ink:#212529;--mute:#6B7780;--pz:#333F48;--gs:#E9F4E7;--gr:#F4F4F4;--g:#008a3f;--gl:#68c185;--board:#0f3d26;--chalk:#f1f4ef;--wood:#6b4528}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08}
+button{font:inherit;color:inherit}
+.hero{background:var(--g);color:#fff}
+.top{max-width:1300px;margin:auto;padding:30px max(4vw,16px) 26px;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+.top h1{font-size:clamp(30px,4vw,48px);font-weight:700;letter-spacing:-.015em;text-wrap:balance;color:#fff}
+.top h1 em{font-style:normal;color:#fff;font-weight:300}
+.top p{margin:10px 0 0;color:#fff;max-width:62ch}
+.top p.lead{max-width:none;font-size:15px}
+.top p.lead span{display:block}
+@media (min-width:1000px){.top p.lead span{white-space:nowrap}}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column;font-size:12.5px;color:#E9F4E7;border:0;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 16px;min-width:96px}
+.stats b{font-size:30px;line-height:1.1;color:#fff;font-weight:700;letter-spacing:-.01em}
+.stats span{text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:600;margin-top:2px}
+.stats div.hi{background:#fff;color:var(--pz)}
+.stats div.hi b{color:var(--g)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px max(4vw,16px) 0;max-width:1300px;margin:auto}
+.tabs button{background:var(--gr);border:0;border-radius:99px;padding:9px 18px;min-height:44px;cursor:pointer;color:var(--pz);font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tabs{align-items:center}
+#pos{margin-left:auto;font-size:14px;color:var(--mute);line-height:1.2;text-align:right}
+.bwrap{position:relative}
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:3px solid #8a5a33;background:#6b4528;color:var(--chalk);font:700 34px/1 Caveat,cursive;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.45);display:grid;place-items:center;padding:0 0 4px;transition:transform .15s,filter .15s}
+.nav.l{left:-14px}.nav.r{right:-14px}
+.nav:hover{filter:brightness(1.15);transform:translateY(-50%) scale(1.08)}
+@media (max-width:700px){#pos{flex-basis:100%;text-align:left;margin-left:4px}}
+.wrap{max-width:1300px;margin:auto;padding:14px max(4vw,16px) 40px;display:grid;gap:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar button,.mini button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.bar button.pri{background:var(--g);border-color:var(--g);color:#fff}
+button:focus-visible{outline:2px solid var(--gl);outline-offset:2px}
+.bar span{color:var(--mute);font-size:14px;margin-left:4px}
+.wall{color:var(--ink);background:var(--gr);border:0;border-radius:14px;padding:18px clamp(10px,2vw,22px) 26px}
+.board{position:relative;background:var(--board);border:14px solid var(--wood);border-radius:6px;box-shadow:inset 0 0 50px rgba(0,0,0,.45),0 12px 30px rgba(0,0,0,.45);padding:20px clamp(14px,3vw,34px) 26px;min-height:340px;color:var(--chalk)}
+.board::after{content:"";position:absolute;left:6%;right:6%;bottom:-24px;height:9px;background:#4d311b;border-radius:0 0 5px 5px;box-shadow:0 4px 8px rgba(0,0,0,.4)}
+.eraser{position:absolute;right:12%;bottom:-31px;width:46px;height:11px;background:#d9d2c3;border-top:4px solid #3a3a3a;border-radius:2px}
+.k{font:700 clamp(28px,3.4vw,40px)/1.05 Caveat,cursive;margin:0 0 8px;text-wrap:balance}
+.who{font-size:14px;color:#cfe6d6;margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-block;border:1.5px solid rgba(207,230,214,.7);border-radius:99px;padding:1px 10px;font-size:13px}
+.chip.t{background:var(--chalk);color:var(--board);border-color:var(--chalk);font-weight:700}
+.board p{margin:0 0 12px;max-width:75ch}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
+.mini button{border-color:rgba(241,244,239,.45);min-height:38px;padding:5px 14px;font-size:14px}
+.mini button[aria-pressed=true]{background:var(--chalk);color:var(--board);border-color:var(--chalk)}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps>li{border:1.5px dashed rgba(241,244,239,.45);border-radius:9px;opacity:0;transform:translateY(6px);animation:w .45s ease forwards}
+.steps>li>button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;width:100%;padding:9px 12px;box-sizing:border-box;min-height:44px}
+.steps>li>button:focus-visible{outline:2px solid var(--gl)}
+.steps b.num{font:700 26px Caveat,cursive;color:#bfe8cc;flex:none;width:1.1em}
+.steps .nm{flex:1;font-weight:600}
+.steps em{font-style:normal;color:#cfe6d6;font-size:13px;white-space:nowrap}
+.det{padding:0 12px 12px 42px;display:grid;gap:10px}
+.ficha{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:14px;background:rgba(0,0,0,.18);border-radius:8px;padding:10px 12px}
+.ficha span{color:#cfe6d6}
+.task{border-top:1px solid rgba(241,244,239,.18);padding-top:8px}
+.task:first-child{border-top:0;padding-top:0}
+.task p{margin:0 0 4px;font-weight:600}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:4px 14px;font-size:13px}
+.spec div{display:flex;flex-direction:column}
+.spec span:first-child{color:#cfe6d6}
+.todo{font-style:italic;opacity:.7}
+.kit{width:100%;border-collapse:collapse;font-size:14px}
+.kit th{text-align:left;font-weight:600;color:#cfe6d6;padding:6px 12px 6px 0;width:8.5em;vertical-align:top;border-top:1px solid rgba(241,244,239,.18)}
+.kit td{padding:6px 0;border-top:1px solid rgba(241,244,239,.18)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid #cfe6d6}
+.dots i.on{background:var(--chalk);border-color:var(--chalk)}
+.gapn{border-left:3px solid var(--chalk);padding:6px 12px;margin-top:10px;font-size:14px;background:rgba(0,0,0,.18)}
+@keyframes w{to{opacity:1;transform:none}}
+.fig{position:relative;height:clamp(500px,64vw,720px);margin-top:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.ag{cursor:pointer}
+.ag:focus{outline:none}
+.ag:focus-visible .desk{stroke:var(--gl);stroke-width:3}
+.bob,.sway,.hop{transform-box:view-box}
+.bob{animation:bob 2.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sway{animation:sway 3.6s ease-in-out infinite}
+@keyframes sway{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.hop{animation:hop 4.2s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-9px)}86%{transform:translateY(0)}91%{transform:translateY(-3px)}}
+.on-wave{transform-box:view-box;animation:wave .9s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(14deg)}}
+.type{transform-box:fill-box;animation:type .35s ease-in-out infinite alternate}
+@keyframes type{to{transform:translateY(2.5px)}}
+.ant{animation:ant 1.6s ease-in-out infinite}
+@keyframes ant{50%{opacity:.35}}
+.legend{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.legend h3{font-size:13px;font-weight:700;color:var(--g);letter-spacing:.06em;margin-bottom:10px}
+.lg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:1000px){.lg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lg div{display:flex;gap:10px;align-items:center;background:#fff;border:0;border-radius:10px;padding:8px 12px}
+.lg svg{width:30px;height:30px;flex:none}
+.lg b{display:block;font-size:14px}
+.lg small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
+.cartel{margin-top:40px}
+.ctitle{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.ctitle b{font-size:20px;font-weight:700;color:var(--g)}
+.ctitle span{color:var(--mute);font-size:14px}
+.posters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.poster{all:unset;box-sizing:border-box;cursor:pointer;position:relative;background:linear-gradient(#f4efe3,#e6dfcd);color:#1b221e;border-radius:3px;padding:16px 12px 12px;box-shadow:0 8px 16px rgba(0,0,0,.45);transform:rotate(var(--r));transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.poster:hover,.poster:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 12px 22px rgba(0,0,0,.5)}
+.poster:focus-visible{outline:3px solid var(--gl)}
+.poster[aria-pressed=true]{transform:rotate(0) scale(1.03);outline:3px solid var(--gl)}
+.poster.lit{background:linear-gradient(#e3f3e8,#cfe8d7)}
+.pin{position:absolute;top:5px;left:50%;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7dffb0,#008a3f);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.pv{font:700 30px/1 Caveat,cursive;color:#0f3d26}
+.pn{font-size:13px;font-weight:600;line-height:1.25}
+.seg{display:flex;gap:3px;margin-top:4px}
+.seg i{flex:1;height:7px;border-radius:2px;background:#cfc6b0}
+.seg i.on{background:#008a3f}
+.seg i.man{background:#c98a3c}
+.route{list-style:none;margin:0;padding:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:8.3%;right:8.3%;top:26px;height:3px;background:repeating-linear-gradient(90deg,var(--gl) 0 10px,transparent 10px 16px);opacity:.55}
+.route li{display:flex;justify-content:center}
+.st{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:0 3px 6px;border-radius:10px;text-align:center}
+.st .sn{position:relative;z-index:1;width:44px;height:38px;border-radius:2px;display:grid;place-items:center;background:var(--pc,#f3e6b8);color:#2a2a22;font:700 24px/1 Caveat,cursive;box-shadow:0 5px 10px rgba(0,0,0,.45);transform:rotate(var(--rt,-3deg));transition:transform .15s,filter .15s}
+.st .sn::before{content:"";position:absolute;top:-4px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#c0392b);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.st .sl{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--pz)}
+.st .sd{display:flex;gap:3px}
+.st .sd i{width:8px;height:8px;border-radius:50%}
+.st .sd i.op{background:transparent;border:1.5px dashed #e0b64a;width:6px;height:6px}
+.st:hover .sn,.st:focus-visible .sn{transform:rotate(0) scale(1.1)}
+.st:focus-visible{outline:2px solid var(--gl)}
+.st.on .sn{transform:rotate(0) scale(1.18);outline:3px solid var(--gl);outline-offset:2px}
+.st.on .sl{color:var(--g)}
+@media (max-width:800px){.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.route::before{display:none}}
+.rrow{display:flex;gap:10px;align-items:center;padding:8px 12px;flex-wrap:wrap}
+.rec .rtx{flex:1 1 300px;display:flex;flex-direction:column}
+.rec .rtx small{color:#cfe6d6;font-size:13.5px;line-height:1.35}
+.rec .rch{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:0 1 auto}
+.rec li{cursor:default;transition:background .2s,border-color .2s}
+.rec li:hover,.rec li:focus-visible,.rec li.act{background:rgba(104,193,133,.13);border-color:var(--gl);border-style:solid;outline:none}
+.opc{display:inline-flex;align-items:center;border:1.5px dashed #e0b64a;color:#f3dfa3;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:700}
+.manc{border:1.5px dashed #e0b64a;color:#f3dfa3;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700}
+.pc{font-size:12px;color:#4a554e}
+.ach{display:inline-flex;align-items:center;gap:7px;background:rgba(241,244,239,.1);color:var(--chalk);border:1px solid rgba(241,244,239,.35);border-radius:99px;padding:3px 12px 3px 9px;font-size:13px;font-weight:700;cursor:pointer;min-height:30px;transition:background .15s}
+.ach:hover{background:var(--chalk);color:var(--board)}
+.ach i{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.board .steps em{font-style:italic;color:#cfe6d6;font-size:13px}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px clamp(14px,2.4vw,28px)}
+.pane h2{font-size:clamp(24px,2.6vw,32px);font-weight:700;margin-bottom:6px}
+.pane .lede{color:var(--mute);margin:0 0 16px;max-width:75ch}
+.scroll{overflow-x:auto}
+.tt{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.tt th{background:var(--g);color:#fff;text-align:left;padding:8px 10px;font-weight:600}
+.tt td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tt .n{text-align:right;white-space:nowrap}
+.tt tr.au td{font-weight:700}
+.tt tr.tot td{background:var(--gs)}
+.barw{height:8px;background:var(--gr);border-radius:4px;overflow:hidden;margin-top:4px}
+.barw span{display:block;height:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-bottom:18px}
+.card{border:0;border-radius:12px;padding:14px 16px;background:var(--gs)}
+.card b{display:block;font-size:15px;margin-bottom:4px}
+.card small{color:var(--mute);font-size:14px}
+.mx{display:grid;gap:14px}
+.vrow h3{font-size:20px;margin-bottom:8px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.vrow h3 small{font-size:13px;color:var(--mute);font-weight:400}
+.vsteps{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:6px}
+.cell{border:1px solid var(--line);border-radius:8px;padding:8px 9px;font-size:13px;line-height:1.3;color:var(--mute);min-height:64px;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.cell.hit{border-color:var(--g);color:var(--ink);background:var(--gs)}
+.cchips{display:flex;gap:4px;flex-wrap:wrap}
+.cchips button{background:var(--g);color:#fff;border:0;border-radius:99px;min-width:28px;height:28px;font-size:13px;cursor:pointer;padding:0 8px}
+.note{color:var(--mute);font-size:13px}
+.blink{animation:blink 6s infinite;transform-box:view-box}
+.tt .inc{color:var(--mute);font-style:italic;font-weight:400}
+.big{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;border:0;background:var(--gs);border-radius:14px;padding:18px 24px;margin:6px 0 16px}
+.big div{display:flex;flex-direction:column}
+.big small{color:var(--mute);font-size:13px}
+.big b{font-size:clamp(28px,3.4vw,40px);line-height:1.1;color:var(--pz)}
+.big b.g{color:var(--g)}
+.big .arr{font-size:30px;color:var(--g)}
+.big .pct{margin-left:auto;align-items:flex-end}
+.big .pct b{color:var(--g)}
+.tt tr.xp{cursor:pointer}
+.tt tr.xp:hover td{background:var(--gr)}
+.tt tr.xp:focus-visible{outline:2px solid var(--gl)}
+.tt .car{white-space:nowrap;margin-left:10px;font-size:12.5px;color:var(--g);font-weight:600}
+.tt tr.sub td{font-size:14px;color:var(--pz);padding-left:34px}
+.tt .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px}
+.tt .sv{color:var(--g);font-weight:700}
+.cmp{position:relative;height:6px;margin-top:5px;border-radius:3px;overflow:hidden;min-width:90px}
+.cmp span{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.cmp .m{background:#6B7780}.cmp .i{background:var(--g)}
+.jhead,.gavel,.jbody{transform-box:view-box}
+.jhead{animation:jnod 7s ease-in-out infinite}
+@keyframes jnod{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
+.jhead.ok{animation:jok .9s ease-in-out 1}
+@keyframes jok{30%{transform:translateY(3px) rotate(0)}60%{transform:translateY(-1px)}}
+.jbody{animation:jbr 4.2s ease-in-out infinite}
+@keyframes jbr{50%{transform:scaleY(1.025)}}
+.gavel{animation:gav 6.5s ease-in-out infinite}
+@keyframes gav{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-38deg)}89%{transform:rotate(4deg)}92%{transform:rotate(-14deg)}95%{transform:rotate(2deg)}}
+.jpz{transition:transform .25s ease-out}
+#judgeHit{cursor:pointer;outline:none}
+#judgeHit:hover,#judgeHit:focus-visible{fill:rgba(104,193,133,.12);stroke:#68c185;stroke-width:1.5;stroke-dasharray:4 3}
+.gavel.hit{animation:gavh .8s ease-in-out 1}
+@keyframes gavh{0%,100%{transform:rotate(0)}35%{transform:rotate(-42deg)}60%{transform:rotate(6deg)}75%{transform:rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.jhead,.jbody,.gavel{animation:none}}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.head{transform-box:view-box}
+.head.talk{animation:talk 1.4s ease-in-out 2}
+@keyframes talk{25%{transform:rotate(-5deg)}75%{transform:rotate(4deg)}}
+.gaze{transition:transform .25s ease-out}
+.bub{animation:pop .25s ease-out;transform-box:fill-box;transform-origin:bottom center}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.steps>li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="top">
+  <div>
+    <div class="eyebrow">Fiscalía General Adjunta</div>
+    <h1>El aula de las <em>automatizaciones</em></h1>
+    <p class="lead"><span>Cada automatización es un agente de inteligencia artificial que trabaja en una etapa del circuito laboral.</span><span>Elegí uno: pasa al pizarrón y explica cómo desarrolla su proceso. Al frente, tocá al operador para ver qué decide en cada caso.</span></p>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></header>
+<nav class="tabs" aria-label="Solapas"><button id="play" aria-pressed="true">▶ Clase completa</button><button id="tTiempos" aria-pressed="false">Tiempos: humano vs IA</button><span id="pos" aria-live="polite"></span></nav>
+<main class="wrap">
+  <section id="vAula">
+    <div class="wall">
+      <div class="bwrap"><button class="nav l" id="prev" aria-label="Agente anterior">‹</button><section class="board" id="board" aria-live="polite"></section><button class="nav r" id="next" aria-label="Agente siguiente">›</button></div>
+      <div class="cartel" id="ruta"></div>
+      <div class="fig" id="fig"><svg id="room" role="img" aria-label="Aula con nueve agentes en sus bancos, en tres columnas por etapa, y la mesa de supervisión humana al frente"></svg></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+  <section id="vTiempos" class="pane" hidden></section>
+</main>
+<script>
+{
+const T = 'a completar';
+const STAGES = [
+  {name:'Proyecto / Asistencia', long:'Se redacta el dictamen'},
+  {name:'Control / Circuito', long:'Control previo y circuito de firma'},
+  {name:'Sentencia / Estadística', long:'Resuelve el Tribunal y se mide la gestión'}
+];
+const KINDS = {skill:['Skill de Claude','#008a3f'], html:['HTML','#c98a3c'], prog:['Tarea programada','#2fa58f'], con:['Conector de Google Sheets','#68c185'], bot:['Agente especializado','#6fa8dc'], grok:['Grok bot','#9b8cf0'], script:['Apps Script','#e0b64a'], tbd:['Herramienta a completar','#5b6670']};
+const K = (ins, sal, sk, con, ct, m) => ({Insumos:ins, Salida:sal, Herramienta:sk, Conectores:con, Controles:ct, 'Medición':m});
+const t = (name, spec) => ({name, spec});
+const AUTOS = [
+ {id:'buscador', n:1, s:0, sh:'Buscador de modelos', kind:'skill', name:'Buscador inteligente de modelos de dictamen', freq:'A demanda',
+  d:'Recupera de la carpeta «Firmados» los dictámenes que resolvieron agravios o planteos análogos, priorizando el más reciente, y entrega los párrafos que sirven de guía para el nuevo proyecto.',
+  kit:K('Carpeta «Firmados» de Drive, que reúne cada dictamen que se descarga de la nube del MPF 24 h después de la firma; criterio, párrafo o temática de la consulta','Los modelos más recientes que resolvieron el mismo planteo, con sus párrafos guía (por ejemplo, tres)','Skill de Claude «Buscador de modelos»','Google Drive (lectura de la carpeta «Firmados»)','Prioriza el dictamen más reciente; el operador elige qué párrafo usa y lo adapta al caso','23 min por búsqueda a mano, 2 a 3 min con la skill'),
+  steps:[{n:'Consolidar el acervo de firmados', uso:'Reúne en un único lugar cada dictamen firmado, descargado de la nube del MPF a las 24 h de la firma.', impacto:'Reemplaza el archivo manual en carpetas y subcarpetas por tema: ya no hace falta clasificar.', herr:'Google Drive, carpeta «Firmados»',
+    tasks:[t('Descargar lo firmado de la nube del MPF a Drive',{Plazo:'24 h después de la firma',Destino:'Carpeta «Firmados»'}),t('Sin clasificación manual',{Antes:'Carpetas y subcarpetas por tema, armadas a mano',Ahora:'La skill busca por temática en la carpeta única'})]},
+   {n:'Buscar por criterio, párrafo o temática', uso:'Traer los modelos que resolvieron el mismo planteo, empezando por el más reciente.', impacto:'El proyecto nuevo parte del criterio vigente, con los últimos ajustes de forma y de fondo ya incorporados.', herr:'Skill «Buscador de modelos» con el conector de Drive',
+    tasks:[t('Lanzar la skill con el criterio, el párrafo o la temática',{Salida:'Por ejemplo, tres modelos con sus párrafos guía y enlace',Criterio:'Prioriza el más reciente, que recoge cada ajuste que se fue puliendo','Decisión final':'El operador lee, elige y adapta'})]}]},
+ {id:'asistente', n:2, s:0, sh:'Asistente jurídico', kind:'bot', name:'Asistente jurídico especializado de la Fiscalía', freq:'En tiempo real',
+  d:'Un agente formado como abogado de la Fiscalía: conoce los dictámenes y fallos emitidos hasta hoy, se alimenta con la base de datos que se exporta de Kiwi y, conectado a EJE, al TSJ y a organismos públicos de referencia, responde en tiempo real con la solvencia de un especialista. Delimita el encargo, despeja dudas, sugiere precedentes pertinentes y actúa como copiloto en la proyección del dictamen.',
+  kit:K('Corpus de dictámenes y fallos de la Fiscalía; base de datos exportada de Kiwi; la consulta de quien proyecta','Respuesta fundada con precedentes y referencias verificables; propuesta de estructura y orden del dictamen','Agente especializado con memoria institucional','EJE, TSJ y organismos públicos de referencia','Cada respuesta indica en qué dictamen, fallo o norma se apoya; si no encuentra respaldo, lo dice en vez de suponer. El operador verifica la cita antes de usarla','De consultas por mail y búsquedas extensas a respuesta en tiempo real'),
+  steps:[{n:'Delimitar el encargo', uso:'Identificar el objeto, la etapa procesal, las cuestiones planteadas y el alcance de la intervención.', impacto:'Queda claro desde el inicio qué tiene que analizar el dictamen.', herr:'Agente especializado con la base exportada de Kiwi',
+    tasks:[t('Armar la ficha del caso',{Salida:'Objeto, etapa, cuestiones y alcance','Decisión final':'El operador valida qué se analiza'})]},
+   {n:'Consulta en tiempo real', uso:'Despejar dudas jurídicas y de criterio sin salir del proyecto.', impacto:'Reemplaza las consultas por mail y las búsquedas extensas en fuentes públicas.', herr:'Agente especializado con conectores',
+    tasks:[t('Responder la consulta con fundamento',{Fuentes:'Dictámenes, fallos, base exportada de Kiwi, EJE, TSJ y organismos públicos',Formato:'Respuesta con cita verificable'})]},
+   {n:'Precedentes y referencias', uso:'Traer fallos y casos valorables para citar o explorar.', impacto:'Argumentación más sólida y mejor respaldada.', herr:'Memoria institucional y conectores',
+    tasks:[t('Sugerir precedentes pertinentes',{Criterio:'Relevancia para el planteo',Salida:'Fallo o caso con su referencia'})]},
+   {n:'Copiloto de proyección', uso:'Acompañar la redacción de los casos complejos: estructura, orden y argumentación. En las «planchas» (supuestos repetitivos que salen siempre igual) su aporte es menor.', impacto:'Proyectos complejos mejor encaminados desde el inicio, más ordenados y consistentes.', herr:'Agente especializado',
+    tasks:[t('Proponer estructura y orden del dictamen',{Uso:'Casos complejos, más que planchas','Ejemplo de uso':'Consultar el voto mayoritario de la Sala o especificaciones que orientan cómo proyectar','Decisión final':'El operador decide el texto final'})]}]},
+ {id:'generadores', n:3, s:0, sh:'Generadores', kind:'html', name:'Generadores de dictamen y verificador de tempestividad', freq:'A demanda · fuero laboral',
+  d:'Resuelven los supuestos repetitivos con un modelo fijo: se cargan los datos del expediente y la página arma el dictamen listo para revisar, o computa si el recurso fue tempestivo.',
+  kit:K('Carátula, parte recurrente y su carácter, Sala de la Cámara y actuaciones del expediente','Dictamen en Word con vista previa, listo para revisión; veredicto de tempestividad con su cómputo','Páginas HTML que corren en el navegador','Ninguno: corren en el navegador, sin acceso a sistemas','El operador revisa el texto y después pasa por el control previo','Tiempo por dictamen: 15 min a mano, 2 min con el generador'),
+  steps:[{n:'Inadmisible por falta de cargo o firma del RI', uso:'Resolver en minutos un supuesto que se dictamina siempre igual.', impacto:'Texto uniforme y sin errores de tipeo en un caso repetitivo.', herr:'Generador HTML', tasks:[t('Cargar los datos del expediente',{Campos:'Carátula, recurrente (demandada), Sala, actuaciones con el defecto, proveído de intimación',Herramienta:'Generador HTML'}),t('Descargar el dictamen',{Formato:'.docx con vista previa'})]},
+   {n:'Queja contra REF que no acompaña el RI', uso:'Dictaminar la queja que llega sin el recurso de inconstitucionalidad.', impacto:'Mismo criterio en todos los casos, listo para revisar.', herr:'Generador HTML', tasks:[t('Cargar los datos del expediente',{Campos:'Carátula, recurrente y su carácter (actora o demandada)',Herramienta:'Generador HTML'}),t('Descargar el dictamen',{Formato:'.doc con vista previa'})]},
+   {n:'Verificador de tempestividad (RI y queja, Ley 402)', uso:'Computar si el recurso o la queja se presentaron en plazo.', impacto:'Cómputo exacto, con feriados y plazo de gracia, y alertas en los casos dudosos.', herr:'Verificador HTML', tasks:[t('Fijar la fecha de notificación',{'Ministerio legis':'Primer martes o viernes hábil posterior a la firma de la resolución',Cédula:'Fecha de recepción; el plazo corre desde el día hábil siguiente'}),t('Calcular el plazo de interposición',{Regla:'RI: 10 días hábiles, gracia hasta las 9:30 del día hábil siguiente · Queja: 5 días hábiles, gracia hasta las 11:00',Calendario:'Feriados, puentes y ferias judiciales 2024–2026, editable'}),t('Dictaminar tempestivo, en plazo de gracia o extemporáneo',{Insumo:'Hora de la firma digital del escrito',Salida:'Veredicto y cómputo día por día'}),t('Advertir casos dudosos',{Alertas:'Hora faltante, presentación anticipada, notificación en día inhábil, fechas fuera del calendario'})]}]},
+ {id:'calidad', n:4, s:1, sh:'Formato y control', kind:'skill', name:'Control previo de formato y redacción', freq:'Cada dictamen',
+  d:'Una tarea programada detecta a diario los expedientes nuevos a partir del reporte que se extrae de Kiwi, los registra en la planilla de seguimiento y la skill «Formato y control» revisa cada dictamen: tipografía, párrafos, ortografía, repeticiones y coherencia del texto. Al final queda una lista con el estado de cada dictamen: apto para pasar a Kiwi o con errores a revisar.',
+  kit:K('Reporte diario extraído de la base de datos de Kiwi; dictámenes registrados en la planilla de seguimiento','Lista con el estado final de cada dictamen: apto para pasar a Kiwi o con errores detectados a revisar','Skill de Claude «Formato y control», con tarea programada para el ingreso','Google Sheets (planilla de seguimiento)','Decisión final del operador; la skill señala y retiene','10 min por dictamen a mano, 1 min con la skill'),
+  steps:[{n:'Ingreso de expedientes nuevos', uso:'Detectar cada día los expedientes nuevos sin cargarlos a mano.', impacto:'Trazabilidad: cada expediente queda registrado y se sabe en qué paso está.', herr:'Tarea programada sobre el reporte de Kiwi',
+    tasks:[t('Detectar los ingresos del día',{Fuente:'Reporte extraído de la base de datos de Kiwi',Frecuencia:'Diaria, tarea programada',Destino:'Planilla de seguimiento (Google Sheets)'})]},
+   {n:'Revisión de formato y redacción', uso:'Que cada dictamen llegue a la firma impecable en la forma y en la escritura.', impacto:'Menos devoluciones de Control y una presentación uniforme de la Fiscalía.', herr:'Skill «Formato y control»',
+    tasks:[t('Tipografía y párrafos',{Revisa:'Letra, tamaño, interlineado, sangrías y armado de párrafos'}),t('Ortografía y errores de escritura',{Revisa:'Correcciones ortográficas y palabras mal escritas'}),t('Repeticiones',{Revisa:'Frases, términos o párrafos repetidos'}),t('Coherencia del texto',{Revisa:'Que lo escrito sea consistente de principio a fin'})]},
+   {n:'Informe de estado', uso:'Saber de un vistazo qué dictamen está listo y cuál no.', impacto:'A Kiwi pasa solo lo que está prolijo; lo demás vuelve con los errores marcados.', herr:'Skill «Formato y control» sobre la planilla de seguimiento',
+    tasks:[t('Lista con el estado final de cada dictamen',{Estados:'Apto para pasar a Kiwi · Errores detectados a revisar','Decisión final':'El operador, sobre la lista'})]}]},
+ {id:'firma', n:5, s:1, sh:'Circuito de firma', kind:'script', name:'Monitoreo del circuito de firma y tiempos de devolución', freq:'Días hábiles, al cierre de la jornada',
+  d:'Brinda visibilidad diaria sobre el circuito de firma y los tiempos de devolución de secretaría, facilitando la identificación temprana de demoras.',
+  kit:K('Planilla Seguimiento expedientes ART IA (fecha de subida a Control y de firma)','Cuadro con subidos a Control y firmados por día, más días promedio de devolución','Tarea programada «Estadísticas» en Claude, sobre la planilla con Apps Script','Google Sheets','Se mira el cuadro, que se actualiza a diario al terminar el horario laboral','10 min a mano, 2 min con la tarea programada'),
+  steps:[{n:'Subidos a Control', uso:'Saber cuántos dictámenes se envían a Control cada día.', impacto:'Visibilidad del volumen que entra al circuito de firma.', herr:'Apps Script sobre la planilla', tasks:[t('Contar los subidos a Control por día',{Fuente:'Planilla de seguimiento, fecha de subida a Control',Regla:'Solo lo enviado a Control'})]},
+   {n:'Firmados', uso:'Saber cuántos vuelven firmados cada día.', impacto:'Se ve el ritmo de salida del circuito.', herr:'Apps Script sobre la planilla', tasks:[t('Contar los firmados por día',{Fuente:'Fecha de firma',Regla:'Solo lo que vuelve firmado'})]},
+   {n:'Tiempos de devolución', uso:'Medir cuánto tarda el circuito de firma.', impacto:'Detectar demoras temprano, sin apuntar a personas.', herr:'Apps Script sobre la planilla', tasks:[t('Días promedio de devolución',{Formato:'Días',Seguimiento:'Lectura del cuadro diario'})]},
+   {n:'Cuadro diario', uso:'Reunir todo en un cuadro al cierre de la jornada.', impacto:'Una sola lectura diaria del estado del circuito.', herr:'Tarea programada «Estadísticas» en Claude', tasks:[t('Actualizar el cuadro',{Frecuencia:'Días hábiles, al terminar el horario laboral'})]}]},
+ {id:'concordancia', n:6, s:2, sh:'Concordancias', kind:'skill', name:'Índice de concordancias entre dictámenes y sentencias del TSJ', freq:'Semanal',
+  d:'Cruza cada dictamen de la Fiscalía con la sentencia definitiva del Tribunal Superior de Justicia y registra si el Tribunal resolvió en el mismo sentido. Permite medir con precisión el grado de acogida de los criterios de la Fiscalía.',
+  kit:K('Dictámenes firmados de la nube del MPF; sentencias definitivas del TSJ (Secretarías CAyT y Laboral)','Cuadro de concordancias actualizado, con enlace a cada sentencia y las novedades resaltadas','Skill de Claude «Concordancias» y plugin propio, con pasos y reglas fijas','Google Sheets, Google Drive y consulta de la nube del MPF y del TSJ','Resalta lo incorporado, verifica filas y enlaces y deja para revisión humana todo caso dudoso','8 h a mano, 5 min con la skill; calidad según el piloto de concordancia'),
+  steps:[{n:'Dictámenes nuevos', uso:'Incorporar los dictámenes firmados desde el último relevamiento.', impacto:'El cuadro refleja toda la producción de la Fiscalía, sin carga manual.', herr:'Skill sobre la nube del MPF',
+    tasks:[t('Relevar los dictámenes firmados de la semana',{Fuente:'Nube del MPF',Frecuencia:'Semanal'}),t('Registrar los datos de cada uno',{Datos:'Fecha, carátula, fuero, objeto, tema y propuesta',Regla:'Si el tema es dudoso, queda para revisión'})]},
+   {n:'Sentencias del TSJ', uso:'Identificar las sentencias definitivas dictadas en las causas con intervención de la Fiscalía.', impacto:'Se compara solo lo que corresponde comparar.', herr:'Consulta de la jurisprudencia del TSJ',
+    tasks:[t('Buscar las sentencias desde el último corte',{Fuente:'Secretarías CAyT y Laboral del TSJ'}),t('Descartar las que no son definitivas',{Ejemplos:'Depósito previo, personería, efecto suspensivo'}),t('Leer la parte resolutiva',{Regla:'Se toma lo que resuelve el Tribunal'})]},
+   {n:'Cruce y concordancia', uso:'Vincular cada dictamen con su sentencia y registrar el resultado.', impacto:'Indicador objetivo de cuánto acoge el TSJ los criterios de la Fiscalía.', herr:'Skill «Concordancias» y plugin propio',
+    tasks:[t('Vincular por número de expediente y año',{Regla:'El año es obligatorio para evitar cruces erróneos'}),t('Registrar votos y concordancia',{Resultado:'Sí · No · A revisar'}),t('Calcular los días entre dictamen y sentencia',{Uso:'Alimenta el Tablero dinámico de gestión'}),t('Separar las sentencias sin dictamen vinculado',{Destino:'Listado aparte para revisión'})]},
+   {n:'Sentencias en Drive', uso:'Dejar cada sentencia accesible desde el propio cuadro.', impacto:'Consulta directa del fallo, sin búsquedas adicionales.', herr:'Google Drive',
+    tasks:[t('Subir las sentencias que faltan',{Regla:'Se verifica antes qué ya está cargado'}),t('Enlazar cada sentencia en el cuadro',{Salida:'Acceso al PDF desde la fila'})]},
+   {n:'Controles y entrega', uso:'Asegurar que el cuadro quede prolijo y verificable.', impacto:'Información confiable, lista para el Boletín y el Tablero.', herr:'Controles fijos del plugin',
+    tasks:[t('Formato uniforme y novedades resaltadas',{Regla:'Se resalta solo lo incorporado en la corrida'}),t('Verificar filas y enlaces',{Regla:'Que no quede ninguna fila oculta ni enlace roto'}),t('Informe de la corrida',{Contenido:'Agregados, cruzados, sin dictamen y a revisar'})]}]},
+ {id:'boletin', n:7, s:2, sh:'Boletín', kind:'grok', name:'Boletín de jurisprudencia relevante', freq:'Cuando hay un fallo destacable',
+  d:'Un Grok bot releva las sentencias que se incorporan al cuadro de concordancias y, cuando detecta un pronunciamiento destacable, prepara un correo con formato institucional que se remite al operador a cargo del agente, quien evalúa si corresponde comunicarlo al resto de la Fiscalía.',
+  kit:K('Sentencias del TSJ incorporadas al cuadro de concordancias','Correo con formato prediseñado que informa solo los fallos relevantes, remitido al operador a cargo del agente','Grok bot de relevamiento y redacción','Cuadro de concordancias (Google Sheets) y correo','Solo informa lo destacable; no hay envío si no hay novedad','20 min a mano, 2 min con el bot'),
+  steps:[{n:'Relevar el cuadro de concordancias', uso:'Revisar cada sentencia que se incorpora al cuadro.', impacto:'Ningún pronunciamiento relevante pasa inadvertido.', herr:'Grok bot sobre el cuadro de concordancias',
+    tasks:[t('Leer las sentencias nuevas del cuadro',{Fuente:'Cuadro de concordancias',Frecuencia:'A medida que se completa'})]},
+   {n:'Detectar lo destacable', uso:'Separar lo que merece comunicarse del resto.', impacto:'El equipo recibe solo lo que aporta.', herr:'Grok bot',
+    tasks:[t('Identificar fallos de interés',{Criterio:'Apartamientos del dictamen, cambios de criterio, disidencias u otros aspectos destacables'})]},
+   {n:'Redactar y remitir', uso:'Convertir el hallazgo en un correo listo, sin carga adicional para el equipo.', impacto:'Difusión oportuna de la jurisprudencia relevante, con criterio humano sobre qué se comunica.', herr:'Grok bot y envío por correo',
+    tasks:[t('Armar el correo con el formato prediseñado',{Salida:'Correo listo para remitir'}),t('Remitirlo al operador a cargo del agente',{Regla:'Solo cuando hay un fallo destacable'}),t('Evaluar si se comunica al resto',{'Decisión final':'El operador a cargo del agente'})]}]},
+ {id:'tablero', n:8, s:2, sh:'Tablero', kind:'con', name:'Tablero dinámico de gestión', freq:'Continuo, se actualiza con cada carga',
+  d:'Base de expedientes que se alimenta del cuadro de concordancias y mide la gestión del área: dictámenes por mes y por tema, porcentaje de concordancia con el TSJ y días entre dictamen y sentencia, con gráficos y reportes exportables.',
+  kit:K('Cuadro de concordancias e ingresos mensuales','Gráficos y reportes exportables: ingresos vs. firmados, concordancia y tiempos','Base de datos propia, armada por el área','Google Sheets («Base de expedientes laborales»)','Se retroalimenta: cada dictamen y sentencia cargados actualizan los indicadores','2 h diarias a mano, 4 min con IA'),
+  steps:[{n:'Producción', uso:'Contar ingresos y dictámenes firmados por mes y por tema.', impacto:'Se ve el volumen real de trabajo y su evolución.', herr:'Base propia en Google Sheets',
+    tasks:[t('Ingresos y firmados por mes',{Fuente:'Registro de ingresos por año',Detalle:'Firmados totales y firmados con modelos de IA'}),t('Dictámenes por tema',{Fuente:'Materia de cada dictamen'})]},
+   {n:'Resultados', uso:'Medir cuántos dictámenes coincidieron con lo que resolvió el TSJ.', impacto:'Indicador objetivo de la calidad del criterio de la Fiscalía.', herr:'Registro de sentencias y concordancia',
+    tasks:[t('Porcentaje de concordancia',{Fuente:'Resultado de concordancia (Sí / No)',Regla:'Sobre sentencias del TSJ con intervención del MPF'})]},
+   {n:'Tiempos', uso:'Calcular los días entre el dictamen y la sentencia del TSJ.', impacto:'Permite ver demoras del circuito sin apuntar a personas.', herr:'Cálculo automático en la base',
+    tasks:[t('Días dictamen → sentencia',{Fuente:'Fechas de dictamen y de sentencia',Formato:'Promedio en días'})]},
+   {n:'Reportes', uso:'Mostrar los números en gráficos listos para presentar.', impacto:'Base objetiva para la gestión y la toma de decisiones.', herr:'Panel de estadísticas con gráficos',
+    tasks:[t('Gráficos y reportes exportables',{Ejemplo:'Comparativa ingresos y firmados por mes',Formato:'Exportable'})]}]}
+];
+/* Tiempos en minutos: h = hecho por una persona, ia = IA + revisión humana. null = a completar. */
+const TIEMPOS = {tablero:{total:{h:120,ia:4,u:'por día'}}, boletin:{total:{h:20,ia:2}}, concordancia:{total:{h:480,ia:5}}, firma:{3:{h:10,ia:2}}, calidad:{1:{h:10,ia:1}}, generadores:{0:{h:15,ia:2},1:{h:15,ia:2},2:{h:15,ia:2}}, asistente:{1:{ah:'Inmediato',h:'Consulta por mail a compañeros o búsquedas extensas en fuentes públicas',ia:'En tiempo real'},2:{ah:'Inmediato',h:'Búsqueda manual de fallos y casos',ia:'En tiempo real'},3:{ah:'Inmediato',h:'Consulta por mail o búsqueda extensa',ia:'En tiempo real, durante la redacción'}}, buscador:{0:{ah:'Sin clasificar a mano',h:'Carpetas y subcarpetas por tema, armadas a mano',ia:'Sin clasificación: la IA busca por temática'},1:{h:23,ia:3,iaTxt:'2 a 3 min, con la lectura'}}};
+const ESTR = ['Uso puntual asistido','Procedimiento reutilizable','Trabajo conectado','Flujo coordinado'];
+const ADOP = ['Relevar y delimitar','Probar con casos cerrados','Convertir en procedimiento','Conectar y coordinar','Evaluar y ampliar'];
+const MARCO = [
+  {v:'V1', name:'Análisis y generación de dictámenes', steps:['Preparar el expediente','Delimitar el encargo','Reconstruir y contrastar','Devolución crítica','Redactar el proyecto','Auditar y dar formato','Aprobar y registrar']},
+  {v:'V2', name:'Reportes de concordancia', steps:['Definir el universo','Vincular documentos','Extraer las posiciones','Clasificar coincidencias','Explicar diferencias','Consolidar el reporte','Revisar y retroalimentar']},
+  {v:'V3', name:'Jurisprudencia y conocimiento institucional', steps:['Seleccionar fuentes','Recuperar novedades','Preparar fichas','Relacionar criterios','Actualizar y distribuir']},
+  {v:'V4', name:'Ingreso y seguimiento de actuaciones', steps:['Registrar el ingreso','Revisar integridad','Proponer derivación','Preparar seguimiento','Actualizar estado']},
+  {v:'V5', name:'Reportes de gestión e investigación aplicada', steps:['Definir indicadores','Consolidar registros','Calcular y contrastar','Visualizar y explicar','Decidir ajustes']}
+];
+const FIT = {
+  concordancia:{map:{V2:[1,2,3,4,5,6],V3:[2]}, estr:3, adop:3, rev:'El operador resuelve los casos a revisar, las vinculaciones dudosas y las sentencias sin dictamen', medir:'Acuerdo con revisión humana, errores de emparejamiento, cobertura y casos no comparables',
+    gap:'El marco pide comparar por cuestión jurídica y separar resultado de fundamentos (total, parcial, divergencia, no clasificable). Hoy la planilla registra solo el resultado: Sí / No / Revisar.'},
+  tablero:{map:{V5:[2,3,4]}, estr:2, adop:1, rev:'El operador valida la lectura de los indicadores', medir:'Calidad de datos, tiempo total y denominadores explícitos'},
+  calidad:{map:{V1:[6],V4:[1]}, estr:1, adop:1, rev:'El operador revisa la lista y resuelve los errores marcados', medir:'Errores por gravedad detectados antes de la firma'},
+  firma:{map:{V4:[4,5]}, estr:3, adop:3, rev:'El operador lee el cuadro diario y confirma demoras', medir:'Demoras detectadas, alertas omitidas o innecesarias'},
+  buscador:{map:{V1:[3,5]}, estr:2, adop:1, rev:'El operador elige el modelo pertinente y lo adapta', medir:'Tiempo para encontrar un modelo, antes y después'},
+  boletin:{map:{V3:[4,5]}, estr:1, adop:1, rev:'El operador evalúa si se comunica al resto de la Fiscalía', medir:'Exactitud de citas y novedades omitidas'},
+  asistente:{map:{V1:[2,3,4,5],V3:[1]}, estr:2, adop:3, rev:'El operador verifica la cita antes de usarla', medir:'Afirmaciones con respaldo comprobado'},
+  generadores:{map:{V1:[5],V4:[4]}, estr:1, adop:2, rev:'El operador revisa el texto generado antes de subirlo', medir:'Minutos por dictamen con y sin generador, y correcciones posteriores'}
+};
+
+const $ = (q) => document.querySelector(q);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = (v) => v === T || v == null ? `<span class="todo">${T}</span>` : esc(v);
+const MANUAL = {V1:{1:'=Manual en Kiwi, sistema propio', 7:'=Manual'}, V2:{7:'Manual: el operador resuelve los casos a revisar'}, V3:{3:'Manual: fichado de precedentes'}, V4:{2:'Manual en Kiwi', 3:'Manual: asignación del tema y la intervención'}, V5:{1:'Manual: indicadores definidos por el área al armar la base', 5:'Manual: lo decide la jefatura'}};
+const manual = (m, i) => (MANUAL[m.v] || {})[i + 1];
+const covered = (m, i) => AUTOS.filter((x) => (FIT[x.id].map[m.v] || []).includes(i + 1));
+let cur = -1, mode = 'pasos', timer = 0, open = -1, hv = null, hl = null, rstep = -1;
+
+const nTasks = AUTOS.reduce((a, x) => a + x.steps.reduce((b, s) => b + s.tasks.length, 0), 0);
+const nCov = MARCO.reduce((a, m) => a + m.steps.filter((_, i) => covered(m, i).length).length, 0);
+const nAll = MARCO.reduce((a, m) => a + m.steps.length, 0);
+const HM = (m) => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : m + ' min';
+const CIRC = AUTOS.reduce((acc, a) => { const tt = TIEMPOS[a.id] || {}, xs = tt.total ? [tt.total] : a.steps.map((_, k) => tt[k] || {}); xs.forEach((x) => { if (typeof x.h === 'number' && typeof x.ia === 'number') { acc[0] += x.h; acc[1] += x.ia; } }); return acc; }, [0, 0]);
+const REC = [
+  {n:'Ingresa el expediente', sh:'Ingreso', d:'Se informan los ingresos desde la base que se exporta de Kiwi: el operador recibe el expediente asignado y queda registrado en la planilla de seguimiento.', a:[], rows:[['Inicia la gestión del expediente','Tarea programada']], op:'Recibe el expediente asignado'},
+  {n:'Se redacta el proyecto', sh:'Redacción', d:'Se adapta el modelo más reciente y los precedentes aplicables, y se verifica la tempestividad. Después, el proyecto sale del generador de modelos o del copiloto, en los casos complejos.', a:['generadores','asistente','buscador'], op:'Decide el texto final'},
+  {n:'Control de formato y redacción', sh:'Formato y control', d:'Se forma un listado con cada dictamen: apto para pasar a Kiwi o con errores a revisar.', a:['calidad'], op:'Resuelve los errores marcados'},
+  {n:'Seguimiento del circuito de firma', sh:'Circuito de firma', d:'Flujo de trabajo en Kiwi: cuadro diario de subidos, firmados y días de devolución, al cierre de la jornada.', a:['firma']},
+  {n:'Sentencia del TSJ y concordancia', sh:'Sentencia y concordancia', d:'Se cruza el dictamen con la sentencia definitiva y se registra si el Tribunal resolvió en el mismo sentido. Si el fallo es destacable, se arma un correo para el operador a cargo.', a:['concordancia','boletin'], op:'Resuelve los casos a revisar y evalúa si se comunica el fallo'},
+  {n:'Estadística de gestión', sh:'Estadística', d:'Segmentación del impacto de la gestión: dictámenes por mes y por tema, concordancia y días entre dictamen y sentencia, en gráficos exportables.', a:['tablero'], op:'La jefatura decide ajustes'}
+];
+$('#stats').innerHTML = [[AUTOS.length,'agentes'],[STAGES.length,'etapas'],[REC.length,'pasos del recorrido'],[`${HM(CIRC[0])} → ${HM(CIRC[1])}`,'circuito a mano → con IA','hi']].map(([v, l, c]) => `<div class="${c || ''}"><b>${v}</b><span>${l}</span></div>`).join('');
+const KDESC = {skill:'Procedimiento propio, versionado y reutilizable', html:'Página que corre en el navegador', prog:'Corre sola en su horario', con:'Lee y escribe en la planilla de Google Sheets', bot:'Asistente con memoria institucional y conectores', grok:'Bot que releva, detecta y redacta', script:'Automatización con código dentro de Google Sheets o Drive', tbd:'Herramienta todavía a definir'};
+const mini = (c) => `<svg viewBox="0 0 30 30" aria-hidden="true"><line x1="15" y1="3" x2="15" y2="7" stroke="#9aa59f" stroke-width="1.5"/><circle cx="15" cy="3" r="2.5" fill="${c}"/><rect x="5" y="7" width="20" height="15" rx="6" fill="#e9eeea"/><rect x="8" y="10" width="14" height="8" rx="4" fill="#0b100d"/><circle cx="12" cy="14" r="1.6" fill="#8fd3a8"/><circle cx="18" cy="14" r="1.6" fill="#8fd3a8"/><rect x="7" y="23" width="16" height="7" rx="3" fill="${c}"/></svg>`;
+$('#legend').innerHTML = `<h3>Referencias: el color de cada agente indica su herramienta; el número del banco, su orden en el ciclo</h3><div class="lg">${Object.entries(KINDS).filter(([k]) => AUTOS.some((a) => a.kind === k)).map(([k, [l, c]]) => `<div style="--c:${c}">${mini(c)}<span><b>${l}</b><small>${KDESC[k]}</small></span></div>`).join('')}</div>`;
+
+function intro() {
+  cur = -1; rstep = -1;
+  $('#board').innerHTML = `<div class="k">Hoy en clase: el ciclo del dictamen</div>
+    <div class="who"><span class="chip t">${AUTOS.length} agentes</span><span class="chip">${STAGES.length} etapas</span><span class="chip">Decisión final: el operador</span></div>
+    <p>Cada banco es un agente, ubicado en la columna de la etapa en la que trabaja. Ninguno firma ni decide: prepara, controla o informa, y la decisión final es del operador.</p>
+    <ul class="steps">${STAGES.map((s, i) => `<li style="animation-delay:${i * .12}s"><button data-st="${i}"><b class="num">${i + 1}</b><span class="nm">${esc(s.name)}</span><em>${((c) => c + (c === 1 ? ' agente' : ' agentes'))(AUTOS.filter((a) => a.s === i).length)}</em></button></li>`).join('')}</ul>`;
+  $('#board').querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => { stop(); show(AUTOS.findIndex((a) => a.s === +b.dataset.st)); }));
+  $('#pos').textContent = 'Tocá un agente o dale play a la clase completa';
+  ruta();
+}
+function ruta() {
+  const box = $('#ruta'); if (!box) return;
+  box.innerHTML = `<div class="ctitle"><b>El recorrido de un dictamen</b><span>Tocá una estación: el pizarrón explica el paso y se iluminan sus agentes.</span></div>
+    <ol class="route">${REC.map((r, i) => `<li><button class="st ${i === rstep ? 'on' : ''}" data-r="${i}" aria-pressed="${i === rstep}"><span class="sn" style="--pc:${['#f3e6b8','#cfe8d4','#f6d3c4','#d6e2f3','#e6d9f2','#f1ddb0'][i % 6]};--rt:${[-4, 3, -2, 4, -3, 2][i % 6]}deg">${i + 1}</span><span class="sl">${esc(r.sh)}</span><span class="sd">${r.a.map((id) => `<i style="background:${KINDS[AUTOS.find((x) => x.id === id).kind][1]}"></i>`).join('')}${(r.rows || []).map(() => '<i style="background:#2fa58f"></i>').join('')}${r.op ? '<i class="op"></i>' : ''}</span></button></li>`).join('')}</ol>`;
+  box.querySelectorAll('[data-r]').forEach((b) => b.addEventListener('click', () => { stop(); rstep = +b.dataset.r; recStep(); }));
+}
+function recStep() {
+  const r = REC[rstep], A = (id) => AUTOS.find((x) => x.id === id);
+  cur = -1;
+  $('#board').innerHTML = `<div class="k">${rstep + 1}. ${esc(r.n)}</div>
+    <div class="who"><span class="chip t">El recorrido de un dictamen</span><span class="chip">Paso ${rstep + 1} de ${REC.length}</span></div>
+    <p>${esc(r.d)}</p>
+    <ul class="steps">${r.a.map((id, k) => { const x = A(id); return `<li style="animation-delay:${.1 + k * .15}s"><div class="rrow"><b class="num">${x.n}</b><span class="nm" style="flex:1">${esc(x.name)}</span><button class="ach" data-a="${id}"><i style="background:${KINDS[x.kind][1]}"></i>${esc(KINDS[x.kind][0])}</button></div></li>`; }).join('')}${(r.rows || []).map(([t, c]) => `<li style="animation-delay:.1s"><div class="rrow"><b class="num">▸</b><span class="nm" style="flex:1">${esc(t)}</span><span class="ach" style="cursor:default"><i style="background:#2fa58f"></i>${esc(c)}</span></div></li>`).join('')}${r.op ? `<li style="animation-delay:${.1 + r.a.length * .15}s"><div class="rrow"><b class="num">✓</b><span class="nm" style="flex:1">Operador</span><span class="opc">${esc(r.op)}</span></div></li>` : ''}</ul>`;
+  $('#board').querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => { stop(); show(AUTOS.findIndex((a) => a.id === b.dataset.a)); }));
+  $('#pos').textContent = `Paso ${rstep + 1} de ${REC.length} · ${r.sh}`;
+  hl = r.a.length ? r.a : []; draw(); look(null); ruta();
+  if (r.a.length) { const i = AUTOS.findIndex((a) => a.id === r.a[0]); setTimeout(() => { const ls = LINES[r.a[0]]; say(i, ls[Math.floor(Math.random() * ls.length)]); }, 300); }
+  else { const hd = svg.querySelector('#jhead'), gv = svg.querySelector('.gavel'); if (!still) { if (hd) { hd.classList.add('ok'); setTimeout(() => hd.classList.remove('ok'), 950); } if (gv) { gv.classList.add('hit'); setTimeout(() => gv.classList.remove('hit'), 900); } } }
+}
+function ficha(s) {
+  if (!s.uso && !s.herr) return '';
+  return `<div class="ficha"><span>Para qué sirve</span><div>${val(s.uso)}</div><span>Qué impacta</span><div>${val(s.impacto)}</div><span>Herramienta</span><div>${val(s.herr)}</div></div>`;
+}
+function stepsHtml(a) {
+  return `<ul class="steps">${a.steps.map((s, k) => `<li style="animation-delay:${.15 + k * .3}s"><button aria-expanded="${open === k}" data-k="${k}"><b class="num">${k + 1}</b><span class="nm">${esc(s.n)}</span><em>${s.tasks.length} ${s.tasks.length === 1 ? 'tarea' : 'tareas'} ${open === k ? '▴' : '▾'}</em></button>
+    ${open === k ? `<div class="det">${ficha(s)}${s.tasks.map((tk) => `<div class="task"><p>${esc(tk.name)}</p><div class="spec">${Object.entries(tk.spec).map(([kk, v]) => `<div><span>${esc(kk)}</span><span>${val(v)}</span></div>`).join('')}</div></div>`).join('')}</div>` : ''}</li>`).join('')}</ul>`;
+}
+function kitHtml(a) {
+  return `<table class="kit"><tbody>${Object.entries(a.kit).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${val(v)}</td></tr>`).join('')}</tbody></table>`;
+}
+function fitHtml(a) {
+  const f = FIT[a.id];
+  const where = Object.entries(f.map).map(([v, ps]) => { const m = MARCO.find((x) => x.v === v); return v + ' ' + m.name + ': ' + ps.map((p) => p + '. ' + m.steps[p - 1]).join(', '); }).join(' · ');
+  return `<table class="kit"><tbody><tr><th>Cubre</th><td>${esc(where)}</td></tr><tr><th>Revisión humana</th><td>${esc(f.rev)}</td></tr><tr><th>Qué medir</th><td>${esc(f.medir)}</td></tr></tbody></table>${f.gap ? `<div class="gapn">${esc(f.gap)}</div>` : ''}`;
+}
+function render() {
+  const a = AUTOS[cur], [kl] = KINDS[a.kind];
+  $('#board').innerHTML = `<div class="k">${a.n}. ${esc(a.name)}</div>
+    <div class="who"><span class="chip t">Etapa ${a.s + 1} · ${esc(STAGES[a.s].name)}</span><span class="chip">Herramienta: ${esc(kl)}</span></div>
+    <p>${esc(a.d)}</p>
+    <div class="mini">${[['pasos','Paso a paso'],['arma','Cómo está armada']].map(([k, l]) => `<button data-m="${k}" aria-pressed="${mode === k}">${l}</button>`).join('')}</div>
+    ${mode === 'pasos' ? stepsHtml(a) : mode === 'arma' ? kitHtml(a) : fitHtml(a)}`;
+  $('#board').querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => { mode = b.dataset.m; render(); }));
+  $('#board').querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => { stop(); open = open === +b.dataset.k ? -1 : +b.dataset.k; render(); const f = $(`#board [data-k="${b.dataset.k}"]`); if (f) f.focus(); }));
+  $('#pos').textContent = `Agente ${cur + 1} de ${AUTOS.length} · ${STAGES[a.s].long}`;
+}
+function show(i) { cur = i; hl = null; rstep = -1; ruta(); open = -1; mode = 'pasos'; render(); draw(); look(null); setTimeout(() => say(i, HELLO[i % HELLO.length]), 250); const jh = svg.querySelector('#jhead'); if (jh && !still) { jh.classList.add('ok'); setTimeout(() => jh.classList.remove('ok'), 950); } }
+let POS = [], GEO = {W: 0, H: 0}, ptr = null;
+const LINES = {buscador:['Te traigo el más reciente','¿Me pasás la temática?'], asistente:['Te paso la cita para que la verifiques','Tengo un precedente para eso','¿Ordenamos el dictamen?'], generadores:['Dictamen armado, listo para revisar','Cargame carátula y Sala'], calidad:['Este borrador no pasa todavía','Ojo, este párrafo está repetido','Corregí dos tildes'], firma:['Cuadro del día actualizado','Anoto lo que volvió firmado'], concordancia:['Cruzando con el TSJ…','Este queda para revisión','Cuadro de concordancias al día'], boletin:['Este fallo merece un correo','Hoy no hay novedad: no envío nada'], tablero:['Cerrando los números del mes','¿Cuántos concordaron este mes?','Gráfico exportado']};
+const HELLO = ['¡Paso al pizarrón!','¡Me toca!','Les cuento lo que hago','Atentos, que explico'];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function look(p) {
+  svg.querySelectorAll('.gaze').forEach((g) => {
+    const i = +g.dataset.i, o = POS[i]; if (!o) return;
+    let tx, ty;
+    if (p) { tx = p.x; ty = p.y; } else if (cur >= 0 && cur !== i) { tx = POS[cur].x; ty = POS[cur].y; } else { tx = GEO.W / 2; ty = -400; }
+    const dx = tx - o.x, dy = ty - o.y, d = Math.hypot(dx, dy) || 1, m = 3.2 * o.sc;
+    g.setAttribute('transform', `translate(${(dx / d * m).toFixed(2)} ${(dy / d * m).toFixed(2)})`);
+  });
+  const jp = svg.querySelector('#jpz'); if (jp) {
+    const jx = GEO.W / 2, jy = 17; let tx, ty;
+    if (p) { tx = p.x; ty = p.y; } else if (cur >= 0 && POS[cur]) { tx = POS[cur].x; ty = POS[cur].y; } else { tx = jx; ty = GEO.H; }
+    const dx = tx - jx, dy = ty - jy, d = Math.hypot(dx, dy) || 1;
+    jp.style.transform = `translate(${(dx / d * 1.15).toFixed(2)}px, ${(dy / d * 1.1).toFixed(2)}px)`;
+  }
+}
+function say(i, text) {
+  const o = POS[i]; if (!o || still) return;
+  svg.querySelectorAll(`.bub[data-i="${i}"]`).forEach((b) => b.remove());
+  const fs = o.sc < .8 ? 10.5 : 13, w = Math.min(text.length * fs * .6 + 24, GEO.W - 12), x = Math.max(6, Math.min(o.x - w / 2, GEO.W - w - 6)), y = o.y - 62 * o.sc;
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('class', 'bub'); g.dataset.i = i;
+  g.innerHTML = `<rect x="${x}" y="${y - fs - 14}" width="${w}" height="${fs + 14}" rx="${(fs + 14) / 2}" fill="#f1f4ef"/><path d="M${o.x - 6} ${y} l6 9 l6 -9z" fill="#f1f4ef"/><text x="${x + w / 2}" y="${y - 9}" text-anchor="middle" style="font-size:${fs}px;font-weight:800;fill:#0f3d26">${esc(text)}</text>`;
+  svg.appendChild(g);
+  const hd = svg.querySelector('#hd' + i); if (hd) { hd.classList.remove('talk'); void hd.getBBox(); hd.classList.add('talk'); }
+  setTimeout(() => g.remove(), 2900);
+}
+$('#room').addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(); ptr = {x: e.clientX - r.left, y: e.clientY - r.top}; look(ptr); });
+$('#room').addEventListener('pointerleave', () => { ptr = null; look(null); });
+setInterval(() => {
+  if (still || document.hidden || $('#vAula').hidden || !POS.length) return;
+  const pool = AUTOS.map((_, i) => i).filter((i) => i !== cur && (!hl || hl.includes(AUTOS[i].id)));
+  if (!pool.length) return;
+  const i = pool[Math.floor(Math.random() * pool.length)], ls = LINES[AUTOS[i].id];
+  say(i, ls[Math.floor(Math.random() * ls.length)]);
+  if (!ptr) { svg.querySelectorAll('.gaze').forEach((g) => { const k = +g.dataset.i; if (k !== i && Math.random() < .5) { const o = POS[k], dx = POS[i].x - o.x, dy = POS[i].y - o.y, d = Math.hypot(dx, dy) || 1; g.setAttribute('transform', `translate(${(dx / d * 3.2 * o.sc).toFixed(2)} ${(dy / d * 3.2 * o.sc).toFixed(2)})`); } }); }
+}, 3400);
+function stop() { clearInterval(timer); timer = 0; $('#play').textContent = '▶ Clase completa'; $('#play').classList.remove('on'); }
+$('#play').addEventListener('click', () => {
+  if ($('#vAula').hidden) view('aula');
+  else if (timer) return stop();
+  $('#play').textContent = '❚❚ Pausa'; $('#play').classList.add('on');
+  rstep = rstep < 0 || rstep >= REC.length - 1 ? 0 : rstep + 1; recStep();
+  $('#board').scrollIntoView({behavior: 'smooth', block: 'start'});
+  timer = setInterval(() => { if (rstep >= REC.length - 1) { stop(); return; } rstep++; recStep(); }, 6500);
+});
+$('#next').addEventListener('click', () => { stop(); show((cur + 1) % AUTOS.length); });
+$('#prev').addEventListener('click', () => { stop(); show((cur - 1 + AUTOS.length) % AUTOS.length); });
+
+const svg = $('#room');
+const SHINE = '<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>';
+function defs() {
+  return `<defs>${SHINE}
+    
+    <radialGradient id="lamp" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#68c185" stop-opacity=".13"/><stop offset="1" stop-color="#68c185" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7faf8"/><stop offset="1" stop-color="#bfcac3"/></linearGradient>
+    <linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06f43"/><stop offset="1" stop-color="#7a4f2c"/></linearGradient>
+    <linearGradient id="df" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3b21"/><stop offset="1" stop-color="#3e2716"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".5"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>`;
+}
+function agent(a, i, cx, y, sc, narrow) {
+  const on = i === cur, col = KINDS[a.kind][1], dw = Math.min(122 * sc, 150), S = (v) => v * sc;
+  const dim = hl && !hl.includes(a.id);
+  const eyes = on
+    ? `<path d="M${cx - S(9)} ${y - S(54)} q${S(4)} ${S(-5)} ${S(8)} 0 M${cx + S(1)} ${y - S(54)} q${S(4)} ${S(-5)} ${S(8)} 0" stroke="#7dffb0" stroke-width="${S(2.4)}" fill="none" stroke-linecap="round"/>`
+    : `<ellipse cx="${cx - S(5.5)}" cy="${y - S(56)}" rx="${S(2.6)}" ry="${S(3.4)}" fill="#8fd3a8"/><ellipse cx="${cx + S(5.5)}" cy="${y - S(56)}" rx="${S(2.6)}" ry="${S(3.4)}" fill="#8fd3a8"/>`;
+  const arm = on
+    ? `<g class="on-wave" style="transform-origin:${cx + S(16)}px ${y - S(32)}px"><path d="M${cx + S(16)} ${y - S(32)} q${S(12)} ${S(-14)} ${S(6)} ${S(-44)}" stroke="${col}" stroke-width="${S(7)}" fill="none" stroke-linecap="round"/><circle cx="${cx + S(22)}" cy="${y - S(80)}" r="${S(6)}" fill="url(#hd)"/></g>`
+    : '';
+  const name = narrow ? a.sh.split(' ')[0] : a.sh, fs = narrow ? 11.5 : 15, pw = name.length * fs * .62 + 26;
+  return `<g class="ag" tabindex="0" role="button" aria-label="Agente ${a.n}: ${esc(a.name)}" data-i="${i}" style="opacity:${dim ? .35 : 1};transition:opacity .3s">
+    <rect x="${cx - dw / 2 - 8}" y="${y - S(92)}" width="${dw + 16}" height="${S(150)}" fill="transparent"/>
+    <ellipse cx="${cx}" cy="${y + S(30)}" rx="${dw * .56}" ry="${S(7)}" fill="#333F48" opacity=".18"/>
+    ${on ? `<ellipse cx="${cx}" cy="${y - S(30)}" rx="${S(40)}" ry="${S(46)}" fill="#68c185" opacity=".28" filter="url(#glow)"/>` : ''}
+    <rect x="${cx - S(23)}" y="${y - S(62)}" width="${S(46)}" height="${S(44)}" rx="${S(9)}" fill="#222c26" stroke="#34413a"/>
+    <g class="${on ? 'hop' : ['bob','sway','bob','hop','sway'][i % 5]}" style="transform-origin:${cx}px ${y - S(6)}px;animation-delay:${(i % 5) * .45}s">
+      ${arm}
+      <rect x="${cx - S(5)}" y="${y - S(44)}" width="${S(10)}" height="${S(7)}" fill="#7d8a83"/>
+      <rect x="${cx - S(20)}" y="${y - S(40)}" width="${S(40)}" height="${S(34)}" rx="${S(12)}" fill="${col}"/>
+      <rect x="${cx - S(20)}" y="${y - S(40)}" width="${S(40)}" height="${S(34)}" rx="${S(12)}" fill="url(#shine)"/>
+      <circle cx="${cx}" cy="${y - S(25)}" r="${S(3.4)}" fill="${on ? '#7dffb0' : '#fff'}" opacity="${on ? 1 : .7}"/>
+      <rect x="${cx - S(22.5)}" y="${y - S(64)}" width="${S(5)}" height="${S(13)}" rx="${S(2)}" fill="${col}"/><rect x="${cx + S(17.5)}" y="${y - S(64)}" width="${S(5)}" height="${S(13)}" rx="${S(2)}" fill="${col}"/>
+      <g class="head" id="hd${i}" style="transform-origin:${cx}px ${y - S(44)}px"><line x1="${cx}" y1="${y - S(74)}" x2="${cx}" y2="${y - S(84)}" stroke="#9aa59f" stroke-width="${S(2)}"/>
+      ${on ? `<circle cx="${cx}" cy="${y - S(87)}" r="${S(7)}" fill="#7dffb0" opacity=".6" filter="url(#glow)"/>` : ''}
+      <circle class="${on ? '' : 'ant'}" style="animation-delay:${i * .3}s" cx="${cx}" cy="${y - S(87)}" r="${S(4)}" fill="${on ? '#7dffb0' : col}"/>
+      <rect x="${cx - S(18)}" y="${y - S(74)}" width="${S(36)}" height="${S(31)}" rx="${S(11)}" fill="url(#hd)" stroke="#9fada5" stroke-width=".8"/>
+      <rect x="${cx - S(13.5)}" y="${y - S(67)}" width="${S(27)}" height="${S(17)}" rx="${S(7)}" fill="#0b100d"/>
+      <rect x="${cx - S(11)}" y="${y - S(65.5)}" width="${S(10)}" height="${S(2)}" rx="${S(1)}" fill="#fff" opacity=".18"/>
+      <g class="gaze" data-i="${i}"><g class="blink" style="transform-origin:${cx}px ${y - S(56)}px;animation-delay:${(i * 1.7) % 6}s">${eyes}</g></g></g>
+    </g>
+    ${on ? '' : `<rect class="type" x="${cx - S(17)}" y="${y - S(20)}" width="${S(7)}" height="${S(10)}" rx="${S(3)}" fill="${col}" style="animation-delay:${i * .13}s"/><rect class="type" x="${cx + S(10)}" y="${y - S(20)}" width="${S(7)}" height="${S(10)}" rx="${S(3)}" fill="${col}" style="animation-delay:${i * .13 + .17}s"/>`}
+    <path d="M${cx - S(15)} ${y - S(12)} l${S(2)} ${S(-17)} l${S(26)} 0 l${S(2)} ${S(17)}z" fill="#18221c" stroke="${on ? '#68c185' : '#3d4d44'}" stroke-width="1.2"/>
+    ${on ? `<rect x="${cx - S(10)}" y="${y - S(25)}" width="${S(20)}" height="${S(2)}" fill="#68c185"/><rect x="${cx - S(10)}" y="${y - S(20)}" width="${S(13)}" height="${S(2)}" fill="#68c185" opacity=".7"/>` : ''}
+    <g filter="url(#sh)">
+      <path d="M${cx - dw / 2 + S(8)} ${y - S(13)} L${cx + dw / 2 - S(8)} ${y - S(13)} L${cx + dw / 2} ${y - S(1)} L${cx - dw / 2} ${y - S(1)}z" fill="url(#dk)"/>
+      <rect x="${cx - dw / 2}" y="${y - S(1)}" width="${dw}" height="${S(21)}" fill="url(#df)"/>
+      <rect x="${cx - dw / 2}" y="${y - S(1)}" width="${dw}" height="${S(1.5)}" fill="#b07c4d" opacity=".7"/>
+      <rect x="${cx - dw / 2 + S(6)}" y="${y + S(20)}" width="${S(5)}" height="${S(9)}" fill="#2a1a0f"/><rect x="${cx + dw / 2 - S(11)}" y="${y + S(20)}" width="${S(5)}" height="${S(9)}" fill="#2a1a0f"/>
+    </g>
+    <circle cx="${cx}" cy="${y + S(9.5)}" r="${S(11)}" fill="${on ? '#68c185' : '#008a3f'}" stroke="#f1f4ef" stroke-width="${S(1.6)}"/>
+    <text x="${cx}" y="${y + S(14)}" text-anchor="middle" style="font-size:${S(13)}px;font-weight:700;fill:${on ? '#0b2a19' : '#fff'}">${a.n}</text>
+    <rect x="${cx - pw / 2}" y="${y + S(36)}" width="${pw}" height="${fs + 11}" rx="${(fs + 11) / 2}" fill="${on ? '#0f3d26' : '#0e1210'}" stroke="${col}" stroke-width="1.4"/>
+    <circle cx="${cx - pw / 2 + 9}" cy="${y + S(36) + (fs + 11) / 2}" r="3" fill="${col}"/>
+    <text x="${cx + 4}" y="${y + S(36) + fs + 3}" text-anchor="middle" style="font-size:${fs}px;font-weight:${on ? 700 : 600};fill:${on ? '#ffffff' : '#d5ddd8'};font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-weight:800">${esc(name)}</text></g>`;
+}
+function clockA() {
+  const pt = new Intl.DateTimeFormat('es-AR', {timeZone: 'America/Argentina/Buenos_Aires', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date());
+  const hh = +pt.find((x) => x.type === 'hour').value, mi = +pt.find((x) => x.type === 'minute').value;
+  return [(hh % 12) * 30 + mi / 2, mi * 6];
+}
+setInterval(() => { const h = svg && svg.querySelector('#hh'), m = svg && svg.querySelector('#mm'); if (!h || !m) return; const [hA, mA] = clockA(), c = h.getAttribute('x1') + ' ' + h.getAttribute('y1'); h.setAttribute('transform', `rotate(${hA} ${c})`); m.setAttribute('transform', `rotate(${mA} ${c})`); }, 20000);
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const narrow = W < 600, col = W / STAGES.length, sc = narrow ? .6 : Math.min(1.12, W / 1000);
+  const top = 104, rowH = (H - top - (narrow ? 104 : 124)) / 3;
+  let h = defs() + `<rect width="${W}" height="${H}" fill="#E9F4E7" rx="12"/>`;
+  for (let k = 1; k < 10; k++) { const yy = top + k * (H - top) / 10; h += `<line x1="0" y1="${yy}" x2="${W}" y2="${yy}" stroke="#d3e8d6" stroke-width="1"/>`; }
+  {
+    const tw = Math.min(420, W * .74), tx = W / 2 - tw / 2, cx = W / 2, dy = 58, pl = narrow ? 170 : 236, f = narrow ? 11 : 15;
+    h += `<ellipse cx="${cx}" cy="${dy + 34}" rx="${tw * .55}" ry="8" fill="#333F48" opacity=".18"/>`;
+    const hy = dy - 41;
+    h += `<g aria-hidden="true"><rect x="${cx - 31}" y="${dy - 56}" width="62" height="60" rx="13" fill="#0c2f1d" stroke="#1d5a38" stroke-width="1.5"/><rect x="${cx - 25}" y="${dy - 50}" width="50" height="48" rx="9" fill="none" stroke="#155034" stroke-width="1"/>${[-24,-12,0,12,24].map((k) => `<circle cx="${cx + k}" cy="${dy - 53}" r="1.6" fill="#d6b66a"/>`).join('')}</g>`;
+    h += `<g id="judge" aria-hidden="true">`;
+    h += `<g class="jbody" style="transform-origin:${cx}px ${dy + 4}px"><path d="M${cx - 32} ${dy + 4} q-2 -22 9 -29 q8 -5 23 -5 q15 0 23 5 q11 7 9 29z" fill="#141619"/><path d="M${cx - 32} ${dy + 4} q-2 -22 9 -29 q8 -5 23 -5 q15 0 23 5 q11 7 9 29z" fill="url(#shine)" opacity=".55"/>`;
+    h += `<path d="M${cx - 21} ${dy - 22} q4 12 1 26 M${cx + 21} ${dy - 22} q-4 12 -1 26" stroke="#2b2f35" stroke-width="1.4" fill="none"/><path d="M${cx - 9} ${dy - 30} l9 10 l9 -10 l-1 34 l-16 0z" fill="#f4f1ea"/>`;
+    h += `<path d="M${cx - 5.5} ${dy - 21} l5.5 2 l5.5 -2 l-1.2 15 q-4.3 2 -8.6 0z" fill="#fff" stroke="#c9c3b6" stroke-width=".7"/><path d="M${cx} ${dy - 19} v13" stroke="#c9c3b6" stroke-width=".7"/>`;
+    h += `<path d="M${cx - 15} ${dy - 29} q-6 4 -7 12 M${cx + 15} ${dy - 29} q6 4 7 12" stroke="#008a3f" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
+    h += `<rect x="${cx - 4.5}" y="${hy + 10}" width="9" height="7" fill="#d9ab84"/><path d="M${cx - 6} ${hy + 14} q6 6 12 0" stroke="#f4efe6" stroke-width="1.6" stroke-dasharray=".1 2.2" stroke-linecap="round" fill="none"/>`;
+    h += `<g class="jhead" id="jhead" style="transform-origin:${cx}px ${hy + 14}px">`;
+    h += `<path d="M${cx - 14} ${hy} q-2 -17 14 -17 q16 0 14 17 q1 6 3.4 10 q2.4 4.6 -.4 8.6 q-2.2 3 -5.6 2 q-3.2 -1 -3.8 -4.6 l-1.4 -12 h-12.4 l-1.4 12 q-.6 3.6 -3.8 4.6 q-3.4 1 -5.6 -2 q-2.8 -4 -.4 -8.6 q2.4 -4 3.4 -10z" fill="#3b2416"/><path d="M${cx + 10.5} ${hy + 6} q2 6 .8 11 M${cx - 10.5} ${hy + 6} q-2 6 -.8 11" stroke="#5a3620" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+    h += `<ellipse cx="${cx - 12.5}" cy="${hy + 1}" rx="2.6" ry="3.6" fill="#e0b48e"/><ellipse cx="${cx + 12.5}" cy="${hy + 1}" rx="2.6" ry="3.6" fill="#e0b48e"/><circle cx="${cx - 12.4}" cy="${hy + 4.4}" r=".9" fill="#e6c36a"/><circle cx="${cx - 12.4}" cy="${hy + 6.6}" r="1.5" fill="#f4efe6" stroke="#d6cbb6" stroke-width=".4"/><circle cx="${cx + 12.4}" cy="${hy + 4.4}" r=".9" fill="#e6c36a"/><circle cx="${cx + 12.4}" cy="${hy + 6.6}" r="1.5" fill="#f4efe6" stroke="#d6cbb6" stroke-width=".4"/>`;
+    h += `<path d="M${cx - 11.5} ${hy - 2} q0 -11 11.5 -11 q11.5 0 11.5 11 q0 9 -5.5 12.6 q-3 2 -6 2 q-3 0 -6 -2 q-5.5 -3.6 -5.5 -12.6z" fill="#ecc6a0"/>`;
+    h += `<path d="M${cx - 12.2} ${hy + 1.5} q-1.2 -14.5 12.4 -14.5 q12.6 0 12 14 q-1.6 -6.6 -5.2 -9.4 q-5.6 5.4 -13.6 5.2 q-3.2 1 -5.6 4.7z" fill="#3b2416"/><path d="M${cx - 5} ${hy - 11.6} q6 -2.4 11.6 .4" stroke="#6b4228" stroke-width="1.3" fill="none" stroke-linecap="round"/><g transform="translate(${cx + 8.6} ${hy - 8.6})">${[0,72,144,216,288].map((r) => `<ellipse cx="0" cy="-2" rx="1.5" ry="2.2" fill="#68c185" transform="rotate(${r})"/>`).join('')}<circle r="1.3" fill="#f3dfa3"/></g>`;
+    h += `<path d="M${cx - 7.6} ${hy - 4} q2.4 -1.8 5 -.6 M${cx + 2.6} ${hy - 4.6} q2.6 -1.2 5 .6" stroke="#3b2416" stroke-width="1.05" fill="none" stroke-linecap="round"/>`;
+    h += `<g class="blink" style="transform-origin:${cx}px ${hy}px"><ellipse cx="${cx - 4.6}" cy="${hy}" rx="2.4" ry="2.1" fill="#fff"/><ellipse cx="${cx + 4.6}" cy="${hy}" rx="2.4" ry="2.1" fill="#fff"/><g class="jpz" id="jpz"><circle cx="${cx - 4.6}" cy="${hy}" r="1.45" fill="#3a2414"/><circle cx="${cx + 4.6}" cy="${hy}" r="1.45" fill="#3a2414"/><circle cx="${cx - 4.1}" cy="${hy - .6}" r=".5" fill="#fff"/><circle cx="${cx + 5.1}" cy="${hy - .6}" r=".5" fill="#fff"/></g></g>`;
+    h += `<path d="M${cx - 7.2} ${hy - .4} q2.6 -3 5.2 0 M${cx + 2} ${hy - .4} q2.6 -3 5.2 0" stroke="#1e120a" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M${cx - 7.2} ${hy - .5} l-1.6 -1.4 M${cx - 6.6} ${hy - 1.3} l-1.2 -1.6 M${cx + 7.2} ${hy - .5} l1.6 -1.4 M${cx + 6.6} ${hy - 1.3} l1.2 -1.6" stroke="#1e120a" stroke-width=".8" stroke-linecap="round"/><ellipse cx="${cx - 4.6}" cy="${hy - 2.6}" rx="2.6" ry="1" fill="#b98aa8" opacity=".45"/><ellipse cx="${cx + 4.6}" cy="${hy - 2.6}" rx="2.6" ry="1" fill="#b98aa8" opacity=".45"/>`;
+    h += `<path d="M${cx} ${hy + 1.5} q-1.3 3 .9 3.4" stroke="#c4906a" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M${cx - 3.4} ${hy + 7.2} q3.4 2.6 6.8 0 q-3.4 .6 -6.8 0z" fill="#c8324e" stroke="#a82a43" stroke-width=".8" stroke-linejoin="round"/><ellipse cx="${cx - 7.5}" cy="${hy + 5}" rx="2.1" ry="1.3" fill="#e8909a" opacity=".5"/><ellipse cx="${cx + 7.5}" cy="${hy + 5}" rx="2.1" ry="1.3" fill="#e8909a" opacity=".5"/>`;
+    h += `</g></g>`;
+    h += `<g filter="url(#sh)"><path d="M${tx + 12} ${dy - 6} L${tx + tw - 12} ${dy - 6} L${tx + tw} ${dy + 6} L${tx} ${dy + 6}z" fill="url(#dk)"/><rect x="${tx}" y="${dy + 6}" width="${tw}" height="26" fill="url(#df)"/><rect x="${tx}" y="${dy + 6}" width="${tw}" height="1.5" fill="#b07c4d" opacity=".7"/></g>`;
+    h += `<g aria-hidden="true"><defs><linearGradient id="gvw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3519"/><stop offset=".45" stop-color="#a86a3a"/><stop offset="1" stop-color="#5a3519"/></linearGradient><linearGradient id="gvh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b47b4a"/><stop offset="1" stop-color="#5a3820"/></linearGradient></defs><ellipse cx="${cx + 36}" cy="${dy - 1.4}" rx="12" ry="3.8" fill="#3a2210"/><rect x="${cx + 24}" y="${dy - 4.6}" width="24" height="3.2" fill="#6b4224"/><ellipse cx="${cx + 36}" cy="${dy - 4.6}" rx="12" ry="3.8" fill="url(#gvw)"/><ellipse cx="${cx + 36}" cy="${dy - 4.6}" rx="8" ry="2.4" fill="none" stroke="#d6b66a" stroke-width=".7" opacity=".8"/><path d="M${cx - 28} ${dy - 3} q6 -6 13 -2 l-2 4 q-6 -2 -11 2z" fill="#141619"/><ellipse cx="${cx - 18}" cy="${dy - 3.5}" rx="4.4" ry="3" fill="#ecc6a0"/>`;
+    h += `<path d="M${cx + 30} ${dy - 3} q-6 -6 -13 -2 l2 4 q6 -2 11 2z" fill="#141619"/><g class="gavel" style="transform-origin:${cx + 19}px ${dy - 4}px"><g transform="rotate(-28 ${cx + 19} ${dy - 4})"><rect x="${cx + 17}" y="${dy - 5.4}" width="21" height="2.8" rx="1.4" fill="url(#gvh)"/><circle cx="${cx + 17.5}" cy="${dy - 4}" r="1.8" fill="#5a3820"/><rect x="${cx + 34}" y="${dy - 13}" width="9" height="18" rx="2.2" fill="url(#gvw)" stroke="#3a2210" stroke-width=".6"/><rect x="${cx + 33.3}" y="${dy - 13}" width="10.4" height="2.6" rx="1" fill="url(#brass)"/><rect x="${cx + 33.3}" y="${dy + 2.4}" width="10.4" height="2.6" rx="1" fill="url(#brass)"/><rect x="${cx + 33.6}" y="${dy - 5.6}" width="9.8" height="3.2" rx="1" fill="#4a2c16"/></g></g><ellipse cx="${cx + 18}" cy="${dy - 4}" rx="4.4" ry="3" fill="#ecc6a0"/></g>`;
+    h += `<rect id="judgeHit" role="button" tabindex="0" aria-label="Supervisión humana: ver qué decide el operador en cada agente" x="${cx - 36}" y="${dy - 58}" width="72" height="62" rx="12" fill="transparent"><title>Supervisión humana: tocá para ver qué decide el operador</title></rect>`;
+    if (!narrow) {
+      h += `<g aria-hidden="true"><rect x="${tx + 26}" y="${dy - 3}" width="22" height="4" rx="2" fill="#2a2a2a"/><path d="M${tx + 37} ${dy - 3} l6 -26" stroke="#3a3a3a" stroke-width="2.4"/><path d="M${tx + 32} ${dy - 31} l22 -3 l-4 11 l-16 2z" fill="#008a3f"/><ellipse cx="${tx + 44}" cy="${dy - 16}" rx="18" ry="7" fill="#fff6c8" opacity=".14" filter="url(#glow)"/></g>`;
+      h += `<g aria-hidden="true" transform="rotate(-6 ${tx + tw - 52} ${dy - 6})"><rect x="${tx + tw - 70}" y="${dy - 9}" width="36" height="6" fill="#e9e4d6"/><rect x="${tx + tw - 67}" y="${dy - 13}" width="36" height="5" fill="#f4f0e6"/><rect x="${tx + tw - 64}" y="${dy - 11.5}" width="22" height="1.2" fill="#9aa59f"/></g>`;
+      h += `<g aria-hidden="true"><rect x="${tx + tw - 112}" y="${dy - 14}" width="10" height="12" rx="2" fill="#6b4528"/><rect x="${tx + tw - 114}" y="${dy - 17}" width="14" height="5" rx="2" fill="#008a3f"/></g>`;
+    }
+    h += `<defs><linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dda4"/><stop offset=".5" stop-color="#d6b66a"/><stop offset="1" stop-color="#a9873f"/></linearGradient></defs>`;
+    h += `<rect x="${cx - pl / 2}" y="${dy + 9}" width="${pl}" height="${f + 8}" rx="3" fill="url(#brass)" stroke="#7d6128"/><circle cx="${cx - pl / 2 + 6}" cy="${dy + 13 + f / 2}" r="1.6" fill="#7d6128"/><circle cx="${cx + pl / 2 - 6}" cy="${dy + 13 + f / 2}" r="1.6" fill="#7d6128"/>`;
+    h += `<text x="${cx}" y="${dy + 9 + f + 1.5}" text-anchor="middle" style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:${f}px;font-weight:700;letter-spacing:.12em;fill:#fff3cf;opacity:.55">Supervisión humana</text><text x="${cx}" y="${dy + 8 + f + 1.5}" text-anchor="middle" style="font-family:Helvetica Neue,Helvetica,Arial,sans-serif;font-size:${f}px;font-weight:700;letter-spacing:.12em;fill:#3a2a08">Supervisión humana</text>`;
+  }
+  if (!narrow) {
+    const [hA, mA] = clockA(), kx = W - 44, ky = 36;
+    h += `<g aria-hidden="true"><circle cx="${kx}" cy="${ky}" r="21" fill="#f1f4ef" stroke="#6b4528" stroke-width="4"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map((k) => `<line x1="${kx}" y1="${ky - 16}" x2="${kx}" y2="${ky - (k % 3 ? 14.5 : 13)}" stroke="#0f3d26" stroke-width="${k % 3 ? 1 : 2}" transform="rotate(${k * 30} ${kx} ${ky})"/>`).join('')}
+      <line id="hh" x1="${kx}" y1="${ky}" x2="${kx}" y2="${ky - 9}" stroke="#0f3d26" stroke-width="2.6" stroke-linecap="round" transform="rotate(${hA} ${kx} ${ky})"/>
+      <line id="mm" x1="${kx}" y1="${ky}" x2="${kx}" y2="${ky - 14}" stroke="#008a3f" stroke-width="1.8" stroke-linecap="round" transform="rotate(${mA} ${kx} ${ky})"/><circle cx="${kx}" cy="${ky}" r="2" fill="#0f3d26"/></g>`;
+  }
+  STAGES.forEach((s, c) => {
+    const cx = col * c + col / 2, act = cur >= 0 && AUTOS[cur].s === c;
+    if (act) h += `<rect x="${col * c + 6}" y="${top}" width="${col - 12}" height="${H - top - 60}" rx="14" fill="#68c185" opacity=".07" stroke="#68c185" stroke-opacity=".25"/>`;
+    if (c) h += `<line x1="${col * c}" y1="${top + 8}" x2="${col * c}" y2="${H - 50}" stroke="#68c185" stroke-dasharray="2 8"/>`;
+    const nm = narrow ? s.name.split(' ')[0] : s.name, fs = narrow ? 12 : 18, pw = Math.min(nm.length * fs * .56 + (narrow ? 40 : 56), col - 10), py = H - (narrow ? 38 : 50), ph = narrow ? 30 : 42, cr = narrow ? 11 : 16;
+    h += `<g class="ag" data-st="${c}" tabindex="0" role="button" aria-label="Etapa ${c + 1}: ${esc(s.name)}">
+      <rect x="${cx - pw / 2}" y="${py}" width="${pw}" height="${ph}" rx="${ph / 2}" fill="${act ? '#008a3f' : '#ffffff'}" stroke="${act ? '#008a3f' : '#68c185'}"/>
+      <circle cx="${cx - pw / 2 + cr + 5}" cy="${py + ph / 2}" r="${cr}" fill="${act ? '#ffffff' : '#008a3f'}"/>
+      <text x="${cx - pw / 2 + cr + 5}" y="${py + ph / 2 + cr * .4}" text-anchor="middle" style="font-size:${cr * 1.15}px;font-weight:800;fill:${act ? '#008a3f' : '#ffffff'}">${c + 1}</text>
+      <text x="${cx + cr}" y="${py + ph / 2 + fs * .36}" text-anchor="middle" style="font-size:${fs}px;font-weight:800;fill:${act ? '#fff' : '#333F48'}">${esc(nm)}</text></g>`;
+  });
+  const per = {};
+  AUTOS.forEach((a, i) => {
+    const r = per[a.s] = (per[a.s] || 0) + 1;
+    h += agent(a, i, col * a.s + col / 2, top + (r - .2) * rowH, sc, narrow);
+  });
+  if (cur >= 0) { const a = AUTOS[cur], r = AUTOS.filter((x, k) => x.s === a.s && k <= cur).length; const cx = col * a.s + col / 2, y = top + (r - .2) * rowH - 92 * sc; h += `<path d="M${cx} ${y} Q${(cx + W / 2) / 2} ${y - 50} ${W / 2} 96" stroke="#68c185" stroke-opacity=".5" stroke-dasharray="2 6" fill="none"/>`; }
+  svg.innerHTML = h;
+  POS = AUTOS.map((a, i) => { const r = AUTOS.filter((x, k) => x.s === a.s && k <= i).length; return {x: col * a.s + col / 2, y: top + (r - .2) * rowH - 56 * sc, sc}; });
+  GEO = {W, H};
+  svg.querySelectorAll('[data-i],[data-st]').forEach((g) => {
+    const go = () => { stop(); hl = null; if (g.dataset.i != null) show(+g.dataset.i); else show(AUTOS.findIndex((a) => a.s === +g.dataset.st)); $('#board').scrollIntoView({behavior: 'smooth', block: 'start'}); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  const jh = svg.querySelector('#judgeHit');
+  if (jh) { const go = () => { stop(); hl = null; boardSup(); $('#board').scrollIntoView({behavior: 'smooth', block: 'start'}); }; jh.addEventListener('click', go); jh.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
+}
+function boardSup() {
+  cur = -1; draw(); look(null);
+  const hd = svg.querySelector('#jhead'), gv = svg.querySelector('.gavel');
+  if (!still) { if (hd) { hd.classList.add('ok'); setTimeout(() => hd.classList.remove('ok'), 950); } if (gv) { gv.classList.add('hit'); setTimeout(() => gv.classList.remove('hit'), 900); } }
+  $('#board').innerHTML = `<div class="k">Supervisión humana</div>
+    <div class="who"><span class="chip t">Decisión final: el operador</span><span class="chip">${AUTOS.length} agentes bajo revisión</span></div>
+    <p>Ningún agente firma ni decide por sí solo. Cada uno prepara, controla o informa; la decisión final queda siempre en manos del operador, y la firma, en quien corresponde.</p>
+    <ul class="steps">${AUTOS.map((a, i) => `<li style="animation-delay:${.08 + i * .12}s"><div style="display:flex;gap:10px;align-items:baseline;padding:9px 12px;flex-wrap:wrap"><b class="num">${a.n}</b><span class="nm" style="flex:1 1 220px">${esc(a.sh)}</span><span style="flex:2 1 300px;color:#cfe6d6;font-size:14.5px">${esc(FIT[a.id].rev)}</span></div></li>`).join('')}</ul>`;
+  $('#pos').textContent = 'Supervisión humana en el pizarrón';
+}
+function boardV(v) {
+  const m = MARCO.find((x) => x.v === v);
+  $('#board').innerHTML = `<div class="k">${m.v} · ${esc(m.name)}</div>
+    <div class="who"><span class="chip t">Plan de adopción de IA</span><span class="chip">${m.steps.filter((_, i) => covered(m, i).length).length} de ${m.steps.length} subtareas con agente</span></div>
+    <ul class="steps">${m.steps.map((st, i) => { const hs = covered(m, i); return `<li style="animation-delay:${.1 + i * .2}s"><div style="display:flex;gap:10px;align-items:baseline;padding:9px 12px;flex-wrap:wrap"><b class="num">${i + 1}</b><span class="nm" style="flex:1">${esc(st)}</span>${hs.length ? hs.map((x) => `<button class="ach" data-a="${x.id}" title="Agente ${x.n}: ${esc(x.name)}"><i style="background:${KINDS[x.kind][1]}"></i>${esc(x.sh)}</button>`).join('') : manual(m, i) ? `<span class="manc">${((t) => t[0] === '=' ? esc(t.slice(1)) : esc(t) + ' · con IA, más adelante')(manual(m, i))}</span>` : '<em>sin agente todavía</em>'}</div></li>`; }).join('')}</ul>`;
+  $('#board').querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => { hv = null; show(AUTOS.findIndex((a) => a.id === b.dataset.a)); }));
+  $('#pos').textContent = `Vertical ${m.v} en el pizarrón`;
+}
+
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+function tiempos() {
+  const hm = (m) => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : m + ' min';
+  const num = (v) => v == null ? `<span class="todo">${T}</span>` : typeof v === 'number' ? hm(v) : `<span style="white-space:normal">${esc(v)}</span>`;
+  const isN = (v) => typeof v === 'number';
+  let rows = '';
+  const sum = (arr) => arr.some(isN) ? arr.filter(isN).reduce((s, v) => s + v, 0) : null;
+  const tot = {h: [], ia: []};
+  const SUM = {asistente:{h:'Mails y búsquedas extensas', ia:'En tiempo real', ah:'Respuesta inmediata'}};
+  AUTOS.forEach((a) => {
+    const tt = TIEMPOS[a.id] || {};
+    const sh = tt.total ? tt.total.h : sum(a.steps.map((_, k) => (tt[k] || {}).h)), si = tt.total ? tt.total.ia : sum(a.steps.map((_, k) => (tt[k] || {}).ia));
+    tot.h.push(isN(sh) ? sh : null); tot.ia.push(isN(si) ? si : null);
+    const det = tt.total ? [] : a.steps.map((st, k) => [st, k, tt[k] || {}]).filter(([, , x]) => x.h != null || x.ia != null);
+    const exp = det.length > 1, sm = SUM[a.id] || {};
+    const bars = isN(sh) && isN(si) ? `<div class="cmp"><span class="m" style="width:100%"></span><span class="i" style="width:${Math.max(2, si / sh * 100)}%"></span></div>` : '';
+    const cells = isN(sh) || isN(si) ? `<td class="n">${num(sh)}</td><td class="n">${det.some(([, , x]) => x.iaTxt) ? esc(det.find(([, , x]) => x.iaTxt)[2].iaTxt.split(',')[0]) : num(si)}${bars}</td><td class="n sv">${isN(sh) && isN(si) ? hm(sh - si) : ''}</td>` : `<td class="n">${num(sm.h)}</td><td class="n">${num(sm.ia)}</td><td class="n sv">${esc(sm.ah || '')}</td>`;
+    rows += `<tr class="au${exp ? ' xp' : ''}" ${exp ? `data-x="${a.id}" tabindex="0" aria-expanded="false"` : ''}><td><span class="dot" style="background:${KINDS[a.kind][1]}"></span>${a.n}. ${esc(a.name)}${tt.total && tt.total.u ? ` <small style="opacity:.7;font-weight:400">(${tt.total.u})</small>` : ''}${exp ? '<span class="car">▸ ver subprocesos</span>' : ''}</td>${cells}</tr>`;
+    if (exp) det.forEach(([st, k, x]) => {
+      const diff = isN(x.h) && isN(x.ia) ? hm(x.h - x.ia) : `<span class="inc">${esc(x.ah || '')}</span>`;
+      rows += `<tr class="sub" data-p="${a.id}" hidden><td>${k + 1}. ${esc(st.n)}</td><td class="n">${num(x.h)}</td><td class="n">${x.iaTxt ? esc(x.iaTxt) : num(x.ia)}</td><td class="n">${diff}</td></tr>`;
+    });
+  });
+  $('#vTiempos').innerHTML = `<h2>Tiempos: la tarea a mano y con IA</h2>
+    <p class="lede">Para cada agente se registran dos tiempos: lo que lleva la tarea a mano y lo que lleva con IA, sumando la revisión y corrección del operador. Sigue los indicadores del borrador de adopción: preparación, ejecución, revisión y corrección por producto aceptado.</p>
+    <div class="cards">
+      <div class="card"><b>Revisión manual</b><small>Tiempo del operador haciendo la tarea completa, sin asistencia.</small></div>
+      <div class="card"><b>IA + revisión</b><small>Tiempo del agente más el del operador que revisa y corrige lo que deja.</small></div>
+      <div class="card"><b>Circuito: envío → secretaría</b><small>Semana del 26/11 al 4/12: 223 dictámenes subidos y 223 devueltos firmados. Demora promedio: <span style="color:#008a3f;font-weight:700">0,6 días hábiles</span>. El 53 % vuelve en el día, el 31 % al día siguiente y el 16 % a los dos días. Mide el circuito, no a las personas.</small></div>
+    </div>
+    ${((h, ia) => isN(h) && isN(ia) ? `<div class="big"><div><small>Todo el circuito, a mano</small><b>${hm(h)}</b></div><div class="arr">→</div><div><small>Con IA, revisión incluida</small><b class="g">${hm(ia)}</b></div><div class="pct"><b>${Math.round((1 - ia / h) * 100)} %</b><small>menos tiempo</small></div></div>` : '')(sum(tot.h), sum(tot.ia))}
+    <div class="scroll"><table class="tt"><thead><tr><th>Agente</th><th class="n">Revisión manual</th><th class="n">IA + revisión</th><th class="n">Ahorro</th></tr></thead><tbody>${rows}<tr class="au tot"><td>Todo el circuito</td><td class="n">${num(sum(tot.h))}</td><td class="n">${num(sum(tot.ia))}</td><td class="n">${isN(sum(tot.h)) && isN(sum(tot.ia)) ? hm(sum(tot.h) - sum(tot.ia)) : ''}</td></tr></tbody></table></div>
+    <p class="note">Tiempos relevados por el área; nada de esta tabla es estimado. Tocá un agente marcado para ver sus subprocesos.</p>`;
+  $('#vTiempos').querySelectorAll('tr.xp').forEach((r) => { const t = () => { const o = r.getAttribute('aria-expanded') !== 'true'; r.setAttribute('aria-expanded', o); r.querySelector('.car').textContent = o ? '▾ ocultar' : '▸ ver subprocesos'; $('#vTiempos').querySelectorAll(`tr.sub[data-p="${r.dataset.x}"]`).forEach((x) => { x.hidden = !o; }); }; r.addEventListener('click', t); r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } }); });
+}
+function view(v) {
+  [['aula','#play','#vAula'],['tiempos','#tTiempos','#vTiempos']].forEach(([k, b, s]) => { $(b).setAttribute('aria-pressed', v === k); $(s).hidden = v !== k; });
+  if (v !== 'aula') stop();
+  if (v === 'aula') draw();
+  if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
+}
+$('#tTiempos').addEventListener('click', () => view('tiempos'));
+document.addEventListener('keydown', (e) => {
+  if ($('#vAula').hidden || !['ArrowRight','ArrowLeft'].includes(e.key) || e.target.closest('input,textarea')) return;
+  stop(); show(e.key === 'ArrowRight' ? (cur + 1) % AUTOS.length : (cur - 1 + AUTOS.length) % AUTOS.length);
+});
+tiempos(); intro();
+const h0 = location.hash.slice(1);
+view(h0 === 'tiempos' ? 'tiempos' : 'aula');
+}
+</script>
+</body>
+</html>
