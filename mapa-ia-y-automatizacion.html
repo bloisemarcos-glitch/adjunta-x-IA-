@@ -1989,8 +1989,8 @@ const BUILD = {
   },
   station(s) {
     const st = ST[s.i], {sc, inn} = scene();
-    head(inn, {kicker:`Paso ${two(s.i + 1)} de 06 · Circuito de dictámenes`, title:st.n, text:st.d,
-      extra:[`<p class="note">${st.a.length ? `${plural(st.a.length, 'automatización', 'automatizaciones')} en este paso. Tocá una para ver su ficha.` : esc(st.note)}</p>`]});
+    head(inn, {kicker:`Paso ${two(s.i + 1)} de 06 · Circuito de dictámenes`, title:st.n,
+      extra:st.a.length ? [] : [`<p class="note">${esc(st.note)}</p>`]});
     const g = geom(sc, inn, {rmax:140, lab:180});
     const kids = st.a.map((id) => autoNode(AU[id]));
     if (st.noteA) kids.push(autoNode(AU[st.noteA], 'La tarea programada lo suma a la planilla'));
@@ -2007,7 +2007,7 @@ const BUILD = {
     const hasT = a.tasks.some((t) => t.tool);
     const demo = hasT ? `<div class="tools"><span class="micro">Abrir</span>${a.tasks.filter((t) => t.tool).map((t) => `<button type="button" class="tool" data-tool="${t.tool}">${icon('open', 15)}<span>${esc(TOOLS[t.tool].n)}</span></button>`).join('')}</div>` : `<div class="demo"><span class="pl">${icon('play', 15)}</span><span>Demo · ${val(T)}</span></div>`;
     const tl = nar ? [`<div class="tlist"><span class="micro">Tareas</span>${a.tasks.map((t, i) => `<button type="button" class="trow" data-key="task:${a.id}:${i}"><span class="k">${two(i + 1)}</span><span>${esc(t.n)}</span><span class="ar">${icon('arrowR', 16)}</span></button>`).join('')}</div>`] : [];
-    head(inn, {cls:nar ? '' : 'chapter', kicker:ctx, title:a.n, text:a.d, extra:[chipsH,
+    head(inn, {cls:nar ? '' : 'chapter', kicker:ctx, title:a.n, extra:[chipsH,
       facts([['Plataforma', plat], ['Herramientas', a.herr.map(esc).join(' · ')], ['Intervención humana', esc(a.hum)], ['Tipo', esc(tipoName(a.tipo))], ['Anonimizador', val(a.anon)], ['Cuándo corre', esc(a.freq)]]), demo, ...tl]});
     if (!nar) {
       const g = geom(sc, inn, {lab:170});
@@ -2022,7 +2022,7 @@ const BUILD = {
   },
   task(s) {
     const a = AU[s.id], t = a.tasks[s.t], {sc, inn} = scene();
-    head(inn, {kicker:`Tarea ${two(s.t + 1)} de ${two(a.tasks.length)} · ${a.n}`, title:t.n, text:t.d,
+    head(inn, {kicker:`Tarea ${two(s.t + 1)} de ${two(a.tasks.length)} · ${a.n}`, title:t.n,
       extra:[`<div class="chips"><span class="chip tag">${dotc(a.tipo)}${esc(tipoName(a.tipo))}</span></div>`, tiempoBox(a.id, s.t),
         facts([['Paso', esc(ST[t.st != null ? t.st : a.st].n)], ['Intervención humana', esc(a.hum)]]), ...(t.tool ? [`<button type="button" class="chip recb" data-tool="${t.tool}">${icon('open', 14)}<span>Abrir la herramienta</span></button>`] : [])]});
     const g = geom(sc, inn, {rmax:130, lab:160});
