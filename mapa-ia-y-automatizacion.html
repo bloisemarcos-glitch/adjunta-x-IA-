@@ -863,6 +863,36 @@ html.atintro #backb,html.toolon #backb{opacity:0;pointer-events:none}
 
 .nbdl{margin-top:18px}
 .head .nbn{max-width:300px}
+
+.scene:not(.orgsc) .nd:not(.ghostn):not(.hum) .oc circle.run,.orgsc .nd:is(.rootn,.isopen) .oc circle.run,.nd.ghostn .oc circle.run{animation:none;opacity:0}
+.nd:hover .oc circle.run,.nd:focus-visible .oc circle.run{opacity:.9!important;animation:orun 5.5s linear infinite!important}
+.orgsc .lines .flow,.treesc .lines .flow{animation:none;opacity:0}
+.lines .orun{animation:none;opacity:0}
+.runner{opacity:0}
+.kidw{font-size:11px!important;letter-spacing:.02em}
+
+.gtgrid{grid-template-columns:repeat(3,1fr)!important}
+.gtc{flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;text-align:left;min-height:118px;padding:18px 20px!important;position:relative;overflow:hidden}
+.gtc .tctop{display:flex;align-items:center;gap:10px}
+.gtc .tcn{font-size:22px!important}
+.gtc .tcl{font-size:15.5px;letter-spacing:0;line-height:1.3;font-weight:600;text-transform:none}
+.gtc .tcfoot{display:flex;width:100%;justify-content:space-between;align-items:center}
+.gtc.gtoff{cursor:default;opacity:.55;border-style:dashed}
+.gtc.gtoff:hover{transform:none;box-shadow:none;border-color:var(--hair)}
+.gtn{display:flex;flex-direction:column;gap:3px}
+.gtn small{font-size:12.5px;color:var(--faint);letter-spacing:.01em}
+.col h3 .gts{font-style:normal;text-transform:none;letter-spacing:0;font-weight:400;color:var(--faint);margin-left:6px;font-size:12px}
+.chip.gtodo{opacity:.6}
+@media (max-width:760px){.gtgrid{grid-template-columns:1fr!important}.gtc{min-height:0}}
+
+.plist{margin-top:34px;text-align:left;width:min(860px,92vw)}
+.plist .micro{display:block;margin-bottom:12px;color:var(--faint)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1px solid var(--hair);border-radius:14px;background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--ink);font:inherit;font-size:14px;line-height:1.35;text-align:left;cursor:pointer;transition:border-color .2s,transform .3s var(--out)}
+.prow svg{flex:none;width:15px;height:15px;color:var(--faint)}
+.prow:hover{border-color:var(--acc);transform:translateY(-1px)}
+.prow:hover svg{color:var(--acc)}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -899,7 +929,7 @@ html.atintro #backb,html.toolon #backb{opacity:0;pointer-events:none}
     <div class="tabs micro" role="group" aria-label="Ver por">
       <button type="button" data-v="proceso" aria-pressed="true">Proceso</button>
       <button type="button" data-v="tarea" aria-pressed="false">Tarea</button>
-      <button type="button" data-v="herr" aria-pressed="false">Herramientas IA</button>
+      <button type="button" data-v="herr" aria-pressed="false">Plataformas de IA</button>
       <button type="button" data-v="tipo" aria-pressed="false">Problemáticas<span class="tys"> y soluciones</span></button>
       <i class="bar" id="tabbar"></i>
     </div>
@@ -990,24 +1020,24 @@ const ST = [
 ];
 
 const AUTOS = [
-  {id:'buscador', n:'Buscador de modelos', ic:'search', st:1, tipo:'est',
+  {id:'buscador', n:'Buscador de dictámenes y sentencias', ic:'search', st:1, tipo:'est',
    d:'Trae de la carpeta «Firmados» los dictámenes que resolvieron el mismo planteo, empezando por el más reciente.',
-   plat:'Claude', herr:['Skill «Buscador de modelos»', 'Google Drive, carpeta «Firmados»'], hum:'La persona elige el modelo y lo adapta al caso', anon:T, freq:'A demanda', tiempo:'23 min → 2 a 3 min por búsqueda',
+   plat:'Claude', herr:['Skill «Buscador de dictámenes y sentencias»', 'Google Drive, carpeta «Firmados»'], hum:'La persona elige el modelo y lo adapta al caso', anon:T, freq:'A demanda', tiempo:'23 min → 2 a 3 min por búsqueda',
    tasks:[{n:'Consolidar los firmados', d:'Reúne en una sola carpeta cada dictamen firmado, 24 h después de la firma.'},
           {n:'Buscar por criterio o temática', d:'Trae los modelos que resolvieron el mismo planteo, empezando por el más reciente.'}]},
-  {id:'asistente', n:'Asistente jurídico', ic:'bot', st:1, tipo:'sis',
+  {id:'asistente', n:'Asistente de redacción para casos no estandarizados', ic:'bot', st:1, tipo:'sis',
    d:'Responde consultas en tiempo real con la memoria de la Fiscalía y sugiere precedentes con cita verificable.',
-   plat:T, herr:['Agente con memoria institucional', 'EJE', 'TSJ', 'Organismos públicos de referencia', 'Base exportada de Kiwi'], hum:'La persona verifica la cita antes de usarla', anon:T, freq:'En tiempo real', tiempo:'De consultas por mail o búsquedas largas a respuesta en tiempo real',
+   plat:'Claude · artefacto', herr:['Artefacto de Claude armado para la Fiscalía', 'EJE', 'TSJ', 'Organismos públicos de referencia', 'Base exportada de Kiwi'], hum:'La persona verifica la cita antes de usarla', anon:T, freq:'En tiempo real', tiempo:'De consultas por mail o búsquedas largas a respuesta en tiempo real',
    tasks:[{n:'Delimitar el encargo', d:'Objeto, etapa procesal, cuestiones y alcance del dictamen.'},
           {n:'Consulta en tiempo real', d:'Despeja dudas jurídicas y de criterio sin salir del proyecto.'},
           {n:'Precedentes y referencias', d:'Sugiere fallos y casos para citar, con su referencia.'},
           {n:'Copiloto de proyección', d:'Propone estructura y orden en los casos complejos.'}]},
   {id:'generadores', n:'Generadores de dictamen', ic:'code', st:1, tipo:'est',
-   d:'Arman los dictámenes repetitivos con los datos del expediente y computan si el recurso fue tempestivo.',
-   plat:'Páginas HTML en el navegador', herr:['Generadores de dictamen en HTML', 'Verificador de tempestividad', 'Sin conexión a otros sistemas'], hum:'La persona revisa el texto antes de subirlo', anon:T, freq:'A demanda · fuero laboral', tiempo:'15 min → 2 min por dictamen',
-   tasks:[{n:'Queja por falta de cargo y firma del RI', tool:'gen_firma', d:'Arma el dictamen con los datos del expediente, listo para revisar.'},
+   d:'Arman los dictámenes repetitivos con los datos del expediente y computan si el recurso está en plazo.',
+   plat:'Páginas HTML en el navegador', herr:['Generadores de dictamen en HTML', 'Verificador de queja en plazo', 'Sin conexión a otros sistemas'], hum:'La persona revisa el texto antes de subirlo', anon:T, freq:'A demanda · fuero laboral', tiempo:'15 min → 2 min por dictamen',
+   tasks:[{n:'Inadmisibilidad de la queja por falta de cargo y firma del RI', tool:'gen_firma', d:'Arma el dictamen con los datos del expediente, listo para revisar.'},
           {n:'Queja contra REF que no acompaña el RI', tool:'gen_ref', d:'Dictamina la queja que llega sin el recurso de inconstitucionalidad.'},
-          {n:'Verificador de tempestividad', tool:'verif', d:'Computa si el RI o la queja se presentaron en plazo (Ley 402), con feriados y plazo de gracia.'}]},
+          {n:'Verificador de queja en plazo', tool:'verif', d:'Computa si el RI o la queja se presentaron en plazo (Ley 402), con feriados y plazo de gracia.'}]},
   {id:'calidad', n:'Formato y control', ic:'check2', st:2, tipo:'est',
    d:'Suma a diario los expedientes nuevos desde el reporte de Kiwi y revisa la forma y la redacción de cada dictamen.',
    plat:'Claude', herr:['Skill «Formato y control»', 'Tarea programada sobre el reporte de Kiwi', 'Google Sheets, planilla de seguimiento'], hum:'La persona revisa la lista y resuelve los errores marcados', anon:T, freq:'Cada dictamen', tiempo:'10 min → 1 min por dictamen',
@@ -1099,8 +1129,8 @@ const W = () => stage.clientWidth || innerWidth || 1280;
 const H = () => stage.clientHeight || innerHeight || 800;
 const narrow = () => W() < 760;
 const ROOTS = {proceso:{k:'mapa'}, tipo:{k:'tipos'}, tarea:{k:'tareas'}, herr:{k:'herr'}};
-const FUEROS = {lab:{n:'Laboral', s:'LAB'}, civ:{n:'Civil y Comercial', s:'CyC'}, cayt:{n:'CAyT', s:'CAyT'}};
-const MODS = {claude:{n:'Claude'}, gemini:{n:'Gemini'}, local:{n:'IA local'}};
+const FUEROS = {lab:{n:'Laboral', s:'Laboral'}, civ:{n:'Civil y Comercial', s:'CyC'}, cayt:{n:'CAyT', s:'CAyT'}};
+const MODS = {claude:{n:'Claude'}, gemini:{n:'Gemini Notebook'}, local:{n:'IA local'}};
 const GEM = [
   {n:'Control previo', s:'Antes de usar Gemini', ic:'search', mira:['Ver plazos del RI y de la queja con el verificador.', 'Ver autosuficiencia: sentencia, cédula, RI con cargo y firma, denegatoria.'],
     stop:'Si falla algo formal, no se usan los modelos. Va el generador de los compañeros (falta cargo o firma, REX sin RI, extemporánea).'},
@@ -1143,9 +1173,53 @@ function gemPanel() {
     + (p.stop ? `<div class="gstop"><span class="gsi">${icon('x', 14)}</span><p>${esc(p.stop)}</p></div>` : '')
     + (p.go ? `<p class="ggo">${icon('arrowR', 14)}<span>${esc(p.go)}</span></p>` : '');
 }
+const GT = [
+  {id:'dict', n:'Elaborar dictámenes', ic:'pen', tema:'Laboral · ART', grupos:[
+    {h:'Casos análogos', s:'Estandarizados, con su metodología', rows:[
+      {n:'Protocolo general ART', s:'Claude · Laboral', key:'circuito', view:'proceso'},
+      {n:'Protocolo Boulanger', s:'Gemini Notebook · Laboral ART', key:'bproto', view:'proceso'},
+      {n:'Inadmisibilidad de la queja por falta de cargo y firma del RI', s:'Página HTML · Laboral', tool:'gen_firma'},
+      {n:'Queja contra REF que no acompaña el RI', s:'Página HTML · Laboral', tool:'gen_ref'}]},
+    {h:'Casos complejos', s:'No estandarizados', rows:[
+      {n:'Asistente de redacción para casos no estandarizados', s:'Claude · artefacto · Laboral', key:'auto:asistente', view:'proceso'}]}]},
+  {id:'der', n:'Investigar el derecho aplicable', ic:'search', grupos:[{h:'Antecedentes', rows:[
+      {n:'Buscar dictámenes y sentencias del mismo planteo', s:'Claude · Laboral', key:'auto:buscador', view:'proceso'}]}]},
+  {id:'form', n:'Revisar y corregir cuestiones formales', ic:'checks', grupos:[{h:'Antes de subir a Kiwi', rows:[
+      {n:'Formato, letra y redacción del dictamen', s:'Claude · Laboral', key:'auto:calidad', view:'proceso'},
+      {n:'Anonimizar los datos personales', s:'IA local · 3 áreas', key:'anon', view:'proceso'}]}]},
+  {id:'plazos', n:'Gestionar expedientes y plazos', ic:'clock', grupos:[{h:'Trámite', rows:[
+      {n:'Controlar si la queja está en plazo', s:'Página HTML · Laboral', tool:'verif'},
+      {n:'Registrar los expedientes que ingresan', s:'Claude · Laboral', key:'task:calidad:0', view:'proceso'},
+      {n:'Seguir el circuito de firma', s:'Claude y Apps Script · Laboral', key:'auto:firma', view:'proceso'}]}]},
+  {id:'juris', n:'Sistematizar jurisprudencia y dictámenes', ic:'merge', grupos:[{h:'Para otros casos', rows:[
+      {n:'Comparar dictámenes y sentencias del TSJ', s:'Claude · Laboral', key:'auto:concordancia', view:'proceso'},
+      {n:'Avisar los fallos destacables', s:'Grok · Laboral', key:'auto:boletin', view:'proceso'}]}]},
+  {id:'gest', n:'Medir y mejorar la gestión', ic:'dash', grupos:[{h:'Indicadores', rows:[
+      {n:'Tablero de gestión', s:'Google Sheets · Laboral', key:'auto:tablero', view:'proceso'}]}]},
+  {id:'hechos', n:'Investigar hechos y reunir prueba', ic:'search', grupos:[]},
+  {id:'denun', n:'Recibir denuncias y asistir a las personas', ic:'user', grupos:[]}
+];
+const GTI = Object.fromEntries(GT.map((t) => [t.id, t]));
+const gtRows = (t) => t.grupos.reduce((n, g) => n + g.rows.length, 0);
+const gtRow = (r, i) => `<button type="button" class="trow gtr"${r.tool ? ` data-tool="${r.tool}"` : ` data-key="${r.key}" data-view="${r.view}"`}><span class="k">${two(i + 1)}</span><span class="gtn">${esc(r.n)}<small>${esc(r.s)}</small></span><span class="ar">${icon(r.tool ? 'open' : 'arrowR', 16)}</span></button>`;
+const PLATS = [
+  {k:'claude', n:'Claude', lg:'claude', areas:['Laboral'], lic:T, anon:T,
+   items:[{key:'circuito', view:'proceso', n:'Protocolo general ART', ic:'checks'}, {key:'auto:buscador'}, {key:'auto:asistente'}, {key:'auto:calidad'}, {key:'auto:firma'}, {key:'auto:concordancia'}]},
+  {k:'gemini', n:'Gemini Notebook', lg:'gemini', areas:['Laboral'], lic:T, anon:T, nb:true,
+   items:[{key:'bproto', view:'proceso', n:'Protocolo Boulanger', ic:'checks'}]},
+  {k:'local', n:'IA local', lg:'local', areas:['Laboral', 'Civil y Comercial', 'CAyT'], lic:'No hace falta', anon:'Es el anonimizador: todo queda en la computadora',
+   items:[{key:'anon', n:'Anonimizador Judicial', ic:'user'}]},
+  {k:'grok', n:'Grok', tx:'Grok', areas:['Laboral'], lic:T, anon:T, items:[{key:'auto:boletin'}]},
+  {k:'html', n:'Páginas HTML', tx:'HTML', areas:['Laboral'], lic:'No hace falta', anon:'No salen de la computadora', items:[{key:'auto:generadores'}]},
+  {k:'auto', n:'Google Sheets', ic:'chart', areas:['Laboral'], lic:T, anon:T, items:[{key:'auto:tablero'}]}
+];
+const PLAT = Object.fromEntries(PLATS.map((p) => [p.k, p]));
+const platIn = (p, r) => p.lg ? logo(p.lg, r) : p.ic ? icon(p.ic, Math.round(r * .6)) : `<span class="tx kidt kidw">${esc(p.tx)}</span>`;
+const platSub = (p) => `${plural(p.items.length, 'proceso', 'procesos')} · ${plural(p.areas.length, 'área', 'áreas')}`;
 const modTools = (g, m) => m === 'local' ? [{k:'anon'}] : (m === 'claude' && g === 'lab') ? AUTOS.map((a) => ({k:'auto', a})) : [];
-const LEVELS = {herr:['Herramientas IA', 'Fuero', 'Modelo de IA', 'Herramienta', 'Tarea'], proceso:['MPF', 'Oficina', 'Área', 'Competencia', 'Circuito', 'Paso', 'Automatización', 'Tarea'], tipo:['Problemáticas y soluciones', 'Tipo', 'Automatización', 'Tarea'], tarea:['Tareas', 'Categoría', 'Tarea']};
-const keyOf = (s) => s.k === 'ph' ? `ph:${s.id}` : s.k === 'station' ? `station:${s.i}` : s.k === 'auto' ? `auto:${s.id}` : s.k === 'task' ? `task:${s.id}:${s.t}` : s.k === 'tipo' ? `tipo:${s.g}` : s.k === 'fuero' ? `fuero:${s.g}` : s.k === 'modelo' ? `modelo:${s.g}:${s.m}` : s.k === 'tcat' ? `tcat:${s.g}` : s.k === 'bstep' ? `bstep:${s.i}` : s.k;
+const LEVELS0 = 0;
+const LEVELS = {herr:['Plataformas y herramientas de IA', 'Plataforma', 'Herramienta', 'Tarea'], proceso:['MPF', 'Oficina', 'Área', 'Competencia', 'Circuito', 'Paso', 'Automatización', 'Tarea'], tipo:['Problemáticas y soluciones', 'Tipo', 'Automatización', 'Tarea'], tarea:['Tareas', 'Tarea', 'Herramienta']};
+const keyOf = (s) => s.k === 'ph' ? `ph:${s.id}` : s.k === 'station' ? `station:${s.i}` : s.k === 'auto' ? `auto:${s.id}` : s.k === 'task' ? `task:${s.id}:${s.t}` : s.k === 'tipo' ? `tipo:${s.g}` : s.k === 'fuero' ? `fuero:${s.g}` : s.k === 'modelo' ? `modelo:${s.g}:${s.m}` : s.k === 'tcat' ? `tcat:${s.g}` : s.k === 'bstep' ? `bstep:${s.i}` : s.k === 'plat' ? `plat:${s.p}` : s.k === 'tgr' ? `tgr:${s.id}` : s.k;
 function title(s) {
   switch (s.k) {
     case 'mapa': return 'MPF';
@@ -1155,12 +1229,14 @@ function title(s) {
     case 'laboral': return 'ART';
     case 'ph': return PH[s.id].n;
     case 'claude': return 'Claude';
-    case 'herr': return 'Herramientas IA';
+    case 'herr': return 'Plataformas de IA';
+    case 'plat': return PLAT[s.p].n;
+    case 'tgr': return GTI[s.id].n;
     case 'fuero': return FUEROS[s.g].n;
     case 'modelo': return MODS[s.m].n;
     case 'tcat': return TIPOS[s.g].n;
     case 'estandar': return 'Estandarizados';
-    case 'circuito': return 'Protocolo general';
+    case 'circuito': return 'Protocolo general ART';
     case 'bproto': return 'Protocolo Boulanger';
     case 'bstep': return `Paso ${s.i} · ${GEM[s.i].n}`;
     case 'station': return `Paso ${s.i + 1} · ${ST[s.i].n}`;
@@ -1194,9 +1270,11 @@ function routeFor(key, view = VIEW) {
   if (k === 'fuero') return [ROOTS.herr, {k:'fuero', g:a}];
   if (k === 'modelo') return [...routeFor(`fuero:${a}`), {k:'modelo', g:a, m:b}];
   if (k === 'tcat') return [ROOTS.tarea, {k:'tcat', g:a}];
+  if (k === 'plat') return [ROOTS.herr, {k:'plat', p:a}];
+  if (k === 'tgr') return [ROOTS.tarea, {k:'tgr', id:a}];
   if (view === 'herr' && (k === 'auto' || k === 'anon')) {
-    const i = ROUTE.findIndex((s) => s.k === 'modelo');
-    const base = i >= 0 ? ROUTE.slice(0, i + 1) : routeFor(k === 'anon' ? 'modelo:lab:local' : 'modelo:lab:claude');
+    const i = ROUTE.findIndex((s) => s.k === 'plat');
+    const base = i >= 0 ? ROUTE.slice(0, i + 1) : routeFor('plat:' + (k === 'anon' ? 'local' : (PLATS.find((p) => p.items.some((x) => x.key === `auto:${a}`)) || PLATS[0]).k));
     return [...base, k === 'anon' ? {k:'anon'} : {k:'auto', id:a}];
   }
   if (k === 'mpf') return [ROOTS.proceso, {k:'mpf'}];
@@ -1443,7 +1521,7 @@ function saveBlock(t, cap) {
   if (!sv) return `<div class="save"><span class="ft"><b>${esc(b)}</b></span></div>`;
   return `<div class="save"><span class="pc">−${sv.pc}<small>%</small></span><span class="ft"><s>${esc(a)}</s><b>${esc(b)}</b></span></div><small class="cap micro">${esc(cap || 'Menos tiempo por tarea, según los tiempos relevados')}</small>`;
 }
-const autoNode = (a, sub) => ({key:`auto:${a.id}`, r:30, w:170, ic:a.ic, cls:TIPOS[a.tipo].c, label:a.n, dot:tcol(a.tipo), sub:esc(sub != null ? sub : tipoName(a.tipo))});
+const autoNode = (a, sub) => ({key:`auto:${a.id}`, r:30, w:170, ic:a.ic, cls:TIPOS[a.tipo].c, label:a.n, dot:tcol(a.tipo), sub:esc(sub != null ? sub : a.plat)});
 const facts = (rows) => `<dl class="facts">${rows.map(([k, v]) => `<div><dt class="micro">${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 
 /* ---------- escenas ---------- */
@@ -1788,7 +1866,7 @@ const BUILD = {
     head(inn, {kicker:'Área · Oficina de Sistemas Informáticos', title:'Área de Innovación e Inteligencia Artificial'});
     const g = geom(sc, inn, {lab:240});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:`<span class="tx hubt hub2">Innovación<br>e IA</span>`, ticks:true}, [
-      {key:'anon', r:40, w:240, inner:'<span class="tx kidt">AJ</span>', cls:'t1', ix:'Herramienta de IA', label:'Anonimizador Judicial', aria:'Entrar al Anonimizador Judicial'}
+      {key:'anon', r:40, w:240, inner:'<span class="tx kidt">AJ</span>', cls:'t1', label:'Anonimizador Judicial', aria:'Entrar al Anonimizador Judicial'}
     ]);
     return sc;
   },
@@ -1808,9 +1886,9 @@ const BUILD = {
       extra:[`<div class="stats"><div><b>03</b><span class="micro">Fiscalías Generales Adjuntas</span></div><div><b>01</b><span class="micro">Proceso relevado</span></div><div><b>${two(AUTOS.length)}</b><span class="micro">Automatizaciones</span></div></div>`]});
     const g = geom(sc, inn, {lab:240});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 58, inner:`<span class="tx mpf" style="font-size:${narrow() ? 21 : 28}px">MPF</span>`, ticks:true}, [
-      {key:'cayt', r:40, w:240, inner:'<span class="tx" style="font-size:17px;letter-spacing:.02em">CAyT</span>', cls:'t1', ix:'Fiscalía General Adjunta', label:'CAyT', aria:'Entrar a la Fiscalía General Adjunta CAyT'},
-      {key:'ph:civil', r:40, w:240, ic:'plus', cls:'ghostn', ix:'Fiscalía General Adjunta', label:'Civil', sub:val(T)},
-      {key:'ph:penal', r:40, w:240, ic:'plus', cls:'ghostn', ix:'Fiscalía General Adjunta', label:'Penal', sub:val(T)}
+      {key:'cayt', r:40, w:240, inner:'<span class="tx" style="font-size:17px;letter-spacing:.02em">CAyT</span>', cls:'t1', label:'CAyT', aria:'Entrar a la Fiscalía General Adjunta CAyT'},
+      {key:'ph:civil', r:40, w:240, ic:'plus', cls:'ghostn', label:'Civil', sub:val(T)},
+      {key:'ph:penal', r:40, w:240, ic:'plus', cls:'ghostn', label:'Penal', sub:val(T)}
     ]);
     return sc;
   },
@@ -1819,8 +1897,8 @@ const BUILD = {
     head(inn, {kicker:'Oficina · FGA CAyT', title:'Oficina de IA y Desarrollo de Tecnologías Cuánticas'});
     const g = geom(sc, inn, {lab:240});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:`<span class="tx hubt hub2">Oficina<br>de IA</span>`, ticks:true}, [
-      {key:'lab', r:40, w:240, inner:'<span class="tx kidt">LAB</span>', cls:'t1', ix:'Área', label:'Laboral', aria:'Entrar a Laboral'},
-      {key:'ph:cont', r:40, w:240, ic:'plus', cls:'ghostn', ix:'Área', label:'Contencioso y Administrativo', sub:val(T)}
+      {key:'lab', r:40, w:240, inner:'<span class="tx kidt kidw">Laboral</span>', cls:'t1', label:'Laboral', aria:'Entrar a Laboral'},
+      {key:'ph:cont', r:40, w:240, ic:'plus', cls:'ghostn', label:'Contencioso y Administrativo', sub:val(T)}
     ]);
     return sc;
   },
@@ -1829,8 +1907,8 @@ const BUILD = {
     head(inn, {kicker:'Área · Oficina de IA', title:'Laboral'});
     const g = geom(sc, inn, {lab:240});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:`<span class="tx hubt">Laboral</span>`, ticks:true}, [
-      {key:'laboral', r:40, w:240, inner:'<span class="tx kidt">ART</span>', cls:'t1', ix:'Competencia', label:'ART', aria:'Entrar a ART'},
-      {key:'ph:super', r:40, w:240, ic:'plus', cls:'ghostn', ix:'Competencia', label:'Superintendencia', sub:val(T)}
+      {key:'laboral', r:40, w:240, inner:'<span class="tx kidt">ART</span>', cls:'t1', label:'ART', aria:'Entrar a ART'},
+      {key:'ph:super', r:40, w:240, ic:'plus', cls:'ghostn', label:'Superintendencia', sub:val(T)}
     ]);
     return sc;
   },
@@ -1839,12 +1917,30 @@ const BUILD = {
     head(inn, {kicker:'Competencia · Laboral', title:'ART'});
     const g = geom(sc, inn, {lab:240});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:'<span class="tx hubt">ART</span>', ticks:true}, [
-      {key:'circuito', r:40, w:240, inner:'<span class="tx kidt">01</span>', cls:'t1', ix:'Circuito 01', label:'Protocolo general', aria:'Entrar al protocolo general'},
+      {key:'circuito', r:40, w:240, inner:'<span class="tx kidt">01</span>', cls:'t1', ix:'Circuito 01', label:'Protocolo general ART', aria:'Entrar al protocolo general'},
       {key:'bproto', r:40, w:240, inner:'<span class="tx kidt">02</span>', cls:'t1', ix:'Circuito 02', label:'Protocolo Boulanger', aria:'Entrar al protocolo Boulanger'}
     ]);
     return sc;
   },
   herr() {
+    const {sc, inn} = scene();
+    head(inn, {title:'Plataformas y herramientas de IA'});
+    const g = geom(sc, inn, {lab:240});
+    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:'<span class="tx hubt">IA</span>', ticks:true}, PLATS.map((p) =>
+      ({key:`plat:${p.k}`, r:40, w:240, inner:platIn(p, p.k === 'local' ? 38 : 40), cls:'t1', label:p.n, sub:platSub(p), aria:`Ver ${p.n}`})), {center:true});
+    return sc;
+  },
+  plat(s) {
+    const p = PLAT[s.p], {sc, inn} = scene();
+    head(inn, {kicker:'Plataformas y herramientas de IA', title:p.n, extra:[facts([['Alcance', esc(platSub(p))], ['Dónde', esc(p.areas.join(', '))], ['Licencia institucional', val(p.lic)], ['Anonimización', val(p.anon)]])].concat(p.nb ? [nbBtn(false)] : [])});
+    const g = geom(sc, inn, {rmax:140, lab:200});
+    orbit(inn, g, {btn:false, r:narrow() ? 40 : 52, inner:platIn(p, narrow() ? 36 : 46), ticks:true}, p.items.map((x) => {
+      if (x.key.startsWith('auto:')) { const a = AU[x.key.slice(5)]; return autoNode(a, p.areas.length === 1 ? p.areas[0] : 'Laboral'); }
+      return {key:x.key, view:x.view, r:30, w:200, ic:x.ic, cls:'t1', label:x.n, sub:p.areas.length > 1 ? `${p.areas.length} áreas` : p.areas[0]};
+    }));
+    return sc;
+  },
+  herrViejo() {
     const {sc, inn} = scene();
     head(inn, {kicker:'Herramientas IA', title:'Fuero'});
     const g = geom(sc, inn, {lab:240});
@@ -1858,14 +1954,14 @@ const BUILD = {
     const g = geom(sc, inn, {lab:240});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:`<span class="tx hubt">${f.s}</span>`, ticks:true}, Object.keys(MODS).map((m) => {
       const n = modTools(s.g, m).length || ((s.g === 'lab' && m === 'gemini') ? 1 : 0);
-      return {key:`modelo:${s.g}:${m}`, r:40, w:240, cls:n ? 't1' : 'ghostn', inner:logo(m, m === 'local' ? 38 : 40), ix:'Modelo de IA', label:MODS[m].n, sub:(s.g === 'lab' && m === 'gemini') ? 'Protocolo Boulanger' : n ? plural(n, 'herramienta', 'herramientas') : val(T), aria:`Entrar a ${MODS[m].n}`};
+      return {key:`modelo:${s.g}:${m}`, r:40, w:240, cls:n ? 't1' : 'ghostn', inner:logo(m, m === 'local' ? 38 : 40), label:MODS[m].n, sub:(s.g === 'lab' && m === 'gemini') ? 'Protocolo Boulanger' : n ? plural(n, 'herramienta', 'herramientas') : val(T), aria:`Entrar a ${MODS[m].n}`};
     }), {center:true});
     return sc;
   },
   modelo(s) {
     if (s.g === 'lab' && s.m === 'gemini') {
       const {sc, inn} = scene();
-      head(inn, {kicker:'Modelo de IA · Laboral', title:'Gemini', text:'Dónde se usa hoy.', extra:[nbBtn()]});
+      head(inn, {kicker:'Modelo de IA · Laboral', title:'Gemini Notebook', extra:[nbBtn()]});
       const g = geom(sc, inn, {lab:240});
       orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:logo('gemini', narrow() ? 36 : 48), ticks:true}, [
         {key:'bproto', view:'proceso', r:40, w:240, inner:'<span class="tx kidt">02</span>', cls:'t1', ix:'ART · Circuito 02', label:'Protocolo Boulanger', aria:'Ver el protocolo Boulanger'}]);
@@ -1875,7 +1971,7 @@ const BUILD = {
     head(inn, {kicker:`Modelo de IA · ${FUEROS[s.g].n}`, title:MODS[s.m].n, text:list.length ? '' : 'Todavía no hay herramientas cargadas.'});
     const g = geom(sc, inn, {rmax:140, lab:200});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 52, inner:logo(s.m, narrow() ? 36 : 46), ticks:true}, list.map((x) => x.k === 'anon'
-      ? {key:'anon', r:30, w:200, inner:'<span class="tx kidt">AJ</span>', cls:'t1', ix:'Herramienta de IA', label:'Anonimizador Judicial', sub:'Para Windows, sin conexión'}
+      ? {key:'anon', r:30, w:200, inner:'<span class="tx kidt">AJ</span>', cls:'t1', label:'Anonimizador Judicial', sub:'Para Windows, sin conexión'}
       : autoNode(x.a)));
     return sc;
   },
@@ -1941,10 +2037,10 @@ const BUILD = {
   },
   claude() {
     const {sc, inn} = scene();
-    head(inn, {kicker:'Modelo de IA', title:'Claude', text:'Dónde se usa hoy.'});
+    head(inn, {kicker:'Modelo de IA', title:'Claude'});
     const g = geom(sc, inn, {lab:240});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:logo('claude', narrow() ? 38 : 52), ticks:true}, [
-      {key:'circuito', view:'proceso', r:40, w:240, inner:'<span class="tx kidt">01</span>', cls:'t1', ix:'ART · Circuito 01', label:'Protocolo general', aria:'Ver el protocolo general de ART'}
+      {key:'circuito', view:'proceso', r:40, w:240, inner:'<span class="tx kidt">01</span>', cls:'t1', ix:'ART · Circuito 01', label:'Protocolo general ART', aria:'Ver el protocolo general de ART'}
     ]);
     return sc;
   },
@@ -1953,7 +2049,7 @@ const BUILD = {
     head(inn, {kicker:'Circuitos · Claude', title:'Estandarizados', text:'Los procesos que siguen siempre el mismo circuito, con pasos y controles fijos. El primero relevado es el de dictámenes.', extra:[tipoChips()]});
     const g = geom(sc, inn, {lab:240});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, ic:'layers', ticks:true}, [
-      {key:'circuito', r:40, w:240, ic:'checks', cls:'t1', ix:'Circuito 01', label:'Protocolo general', aria:'Entrar al protocolo general'},
+      {key:'circuito', r:40, w:240, ic:'checks', cls:'t1', ix:'Circuito 01', label:'Protocolo general ART', aria:'Entrar al protocolo general'},
       {key:'ph:otros', r:40, w:240, ic:'plus', cls:'ghostn', ix:'Proceso 02', label:'Otros procesos', sub:val(T)}
     ]);
     return sc;
@@ -1961,14 +2057,14 @@ const BUILD = {
   ph(s) {
     const p = PH[s.id], {sc, inn} = scene();
     head(inn, {kicker:p.kick, title:p.full, text:'Esta rama se completa cuando se releve. El mapa crece de a poco.',
-      extra:[facts([['Procesos con IA', val(T)], ['Automatizaciones', val(T)], ['Estandarización', val(T)]])]});
+      extra:[facts([['Procesos con IA', val(T)], ['Automatizaciones', val(T)], ['Casos análogos', val(T)]])]});
     const g = geom(sc, inn);
     orbit(inn, g, {btn:false, r:64, ic:'plus', cls:'ghostn', ticks:true}, []);
     return sc;
   },
   circuito() {
     const {sc, inn} = scene(), sv = saving(TOTAL);
-    head(inn, {cls:'kickonly', kicker:'Circuito 01 · Estandarizados', title:'Protocolo general'});
+    head(inn, {cls:'kickonly', kicker:'Circuito 01 · Estandarizados', title:'Protocolo general ART'});
     const g = geom(sc, inn, {circle:true, lab:130, rmax:126, noFan:true});
     const svg = inn.querySelector('.lines'), C = g.C, R = g.R; let s = '';
     for (let i = 0; i < (g.fan ? 0 : 120); i++) {
@@ -2003,12 +2099,12 @@ const BUILD = {
     const a = AU[s.id], nar = narrow(), {sc, inn} = scene(nar ? 'flow' : null), sv = saving(a.tiempo);
     const ctx = VIEW === 'tipo' ? `Tipo · ${tipoName(a.tipo)}` : `Paso ${two(a.st + 1)} · ${ST[a.st].n}`;
     const plat = a.platTodo ? `${esc(a.plat)} · ${a.platTodo}: ${val(T)}` : val(a.plat);
-    const chipsH = `<div class="chips"><span class="chip tag">${dotc(a.tipo)}${esc(tipoName(a.tipo))}</span></div>`;
+    const chipsH = `<div class="chips"><span class="chip tag">${esc(a.plat)}</span></div>`;
     const hasT = a.tasks.some((t) => t.tool);
     const demo = hasT ? `<div class="tools"><span class="micro">Abrir</span>${a.tasks.filter((t) => t.tool).map((t) => `<button type="button" class="tool" data-tool="${t.tool}">${icon('open', 15)}<span>${esc(TOOLS[t.tool].n)}</span></button>`).join('')}</div>` : `<div class="demo"><span class="pl">${icon('play', 15)}</span><span>Demo · ${val(T)}</span></div>`;
     const tl = nar ? [`<div class="tlist"><span class="micro">Tareas</span>${a.tasks.map((t, i) => `<button type="button" class="trow" data-key="task:${a.id}:${i}"><span class="k">${two(i + 1)}</span><span>${esc(t.n)}</span><span class="ar">${icon('arrowR', 16)}</span></button>`).join('')}</div>`] : [];
     head(inn, {cls:nar ? '' : 'chapter', kicker:ctx, title:a.n, extra:[chipsH,
-      facts([['Plataforma', plat], ['Herramientas', a.herr.map(esc).join(' · ')], ['Intervención humana', esc(a.hum)], ['Tipo', esc(tipoName(a.tipo))], ['Anonimizador', val(a.anon)], ['Cuándo corre', esc(a.freq)]]), demo, ...tl]});
+      facts([['Plataforma', plat], ['Herramientas', a.herr.map(esc).join(' · ')], ['Intervención humana', esc(a.hum)], ['Anonimizador', val(a.anon)], ['Cuándo corre', esc(a.freq)]]), demo, ...tl]});
     if (!nar) {
       const g = geom(sc, inn, {lab:170});
       const op = TOPEN && TOPEN.id === a.id ? TOPEN.t : -1;
@@ -2023,7 +2119,7 @@ const BUILD = {
   task(s) {
     const a = AU[s.id], t = a.tasks[s.t], {sc, inn} = scene();
     head(inn, {kicker:`Tarea ${two(s.t + 1)} de ${two(a.tasks.length)} · ${a.n}`, title:t.n,
-      extra:[`<div class="chips"><span class="chip tag">${dotc(a.tipo)}${esc(tipoName(a.tipo))}</span></div>`, tiempoBox(a.id, s.t),
+      extra:[`<div class="chips"><span class="chip tag">${esc(a.plat)}</span></div>`, tiempoBox(a.id, s.t),
         facts([['Paso', esc(ST[t.st != null ? t.st : a.st].n)], ['Intervención humana', esc(a.hum)]]), ...(t.tool ? [`<button type="button" class="chip recb" data-tool="${t.tool}">${icon('open', 14)}<span>Abrir la herramienta</span></button>`] : [])]});
     const g = geom(sc, inn, {rmax:130, lab:160});
     orbit(inn, g, t.tool ? {btn:false, r:narrow() ? 42 : 56, inner:icon('open', narrow() ? 22 : 28), cls:'sel', ticks:true, label:TOOLS[t.tool].n, sub:'Tocá Abrir la herramienta'} : {btn:false, r:narrow() ? 42 : 56, inner:icon('play', narrow() ? 22 : 28), cls:'sel', ticks:true, label:'Demo', sub:'Cómo se hace · ' + val(T)}, []);
@@ -2031,7 +2127,7 @@ const BUILD = {
   },
   tipos() {
     const {sc, inn} = scene(true); sc.classList.add('pssc');
-    head(inn, {title:'Buscador inteligente', cls:'psh', extra:[psBox()]});
+    head(inn, {title:'Buscador inteligente', cls:'psh', extra:[psBox(), probList()]});
     if (!narrow()) setTimeout(() => { const i = inn.querySelector('#psq'); if (i && document.activeElement === document.body) i.focus({preventScroll:true}); }, 500);
     return sc;
   },
@@ -2056,6 +2152,26 @@ const BUILD = {
     return sc;
   },
   tareas() {
+    const {sc, inn} = scene();
+    sc.classList.add('tcats', 'gtsc');
+    head(inn, {cls:'tchead', title:'Tareas',
+      extra:[`<div class="tstat"><b>11 h 48 min <i>→</i> 23 min</b><span class="micro">Circuito a mano → con IA</span></div>`,
+        `<div class="tcgrid gtgrid">${GT.map((t, i) => {
+          const n = gtRows(t);
+          return n ? `<button type="button" class="tcc gtc" data-key="tgr:${t.id}" style="--cc:#008A3F"><span class="tctop"><span class="tcbar"></span><span class="tcn">${two(i + 1)}</span></span><span class="tcl">${esc(t.n)}</span><span class="tcfoot"><span class="tcs">${plural(n, 'herramienta', 'herramientas')}</span><span class="tcgo">${icon('arrowR', 18)}</span></span></button>`
+            : `<div class="tcc gtc gtoff" style="--cc:#6B7780"><span class="tctop"><span class="tcbar"></span><span class="tcn">${two(i + 1)}</span></span><span class="tcl">${esc(t.n)}</span><span class="tcfoot"><span class="tcs">Sin herramientas todavía</span></span></div>`;
+        }).join('')}</div>`]});
+    return sc;
+  },
+  tgr(s) {
+    const t = GTI[s.id], {sc, inn} = scene('split');
+    head(inn, {kicker:'Tareas', title:t.n, extra:t.tema ? [`<div class="chips"><span class="chip tag">Temática: ${esc(t.tema)}</span><span class="chip tag gtodo">Otras temáticas: a completar</span></div>`] : []});
+    const b = mk('div', 'board');
+    b.innerHTML = t.grupos.map((g, d) => `<div class="col" style="--d:${d}"><h3><span class="d" style="background:var(--acc)"></span>${esc(g.h)}${g.s ? `<em class="gts">${esc(g.s)}</em>` : ''}</h3>${g.rows.map(gtRow).join('')}</div>`).join('');
+    inn.appendChild(b);
+    return sc;
+  },
+  tareasCat() {
     const {sc, inn} = scene();
     sc.classList.add('tcats');
     head(inn, {cls:'tchead', kicker:'Vista por tarea', title:'Todas las tareas',
@@ -2281,7 +2397,7 @@ document.addEventListener('click', (e) => {
   else if (a === 'play') { REC.play = !REC.play; recShow(REC.i, true); }
 }, true);
 addEventListener('resize', () => { const b = document.getElementById('rboard'); if (b && REC) recPlace(b); });
-const TOOLS = {"gen_firma": {"n": "Queja por falta de cargo y firma del RI", "k": "Generador de dictamen", "f": "generador-queja-ri-sin-cargo-ni-firma.html"}, "gen_ref": {"n": "Queja contra REF que no acompaña el RI", "k": "Generador de dictamen", "f": "generador-queja-contra-ref-sin-ri.html"}, "verif": {"n": "Verificador de tempestividad", "k": "RI y queja · Ley 402", "f": "verificador-de-tempestividad-ri-y-queja.html"}};
+const TOOLS = {"gen_firma": {"n": "Inadmisibilidad de la queja por falta de cargo y firma del RI", "k": "Generador de dictamen", "f": "generador-inadmisibilidad-queja-sin-cargo-ni-firma.html"}, "gen_ref": {"n": "Queja contra REF que no acompaña el RI", "k": "Generador de dictamen", "f": "generador-queja-contra-ref-sin-ri.html"}, "verif": {"n": "Verificador de queja en plazo", "k": "RI y queja · Ley 402", "f": "verificador-queja-en-plazo.html"}};
 Object.assign(ICON, {open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'});
 let TOOLOV = null, DL = null;
 try { if (window.claude && window.claude.use) window.claude.use('downloads').then((n) => { DL = n; }, () => {}); } catch (e) {}
@@ -2379,6 +2495,19 @@ function psFind(q) {
   return out.slice(0, 3);
 }
 const PSEX = ['No encuentro modelos', 'Kiwi tarda mucho en cargar', '¿La queja está en plazo?'];
+const PROBS = [
+  {p:'Me cuesta encontrar el último dictamen sobre el mismo tema', key:'auto:buscador'},
+  {p:'Kiwi me desarma la letra y el formato del dictamen', key:'auto:calidad'},
+  {p:'No sé si la queja se presentó en plazo', tool:'verif'},
+  {p:'Escribo a mano dictámenes que son siempre iguales', key:'auto:generadores'},
+  {p:'Tengo que sacar a mano los datos personales de un escrito', key:'anon'},
+  {p:'Un caso complejo no tiene modelo y arranco de cero', key:'auto:asistente'},
+  {p:'Cruzar cada dictamen con su sentencia lleva horas', key:'auto:concordancia'},
+  {p:'Me entero tarde de los fallos importantes del TSJ', key:'auto:boletin'},
+  {p:'No sé cuánto tardan en volver firmados los dictámenes', key:'auto:firma'},
+  {p:'No tengo números de la gestión para decidir', key:'auto:tablero'}
+];
+const probList = () => `<div class="plist"><span class="micro">Problemas detectados con solución</span><div class="pgrid">${PROBS.map((x) => `<button type="button" class="prow"${x.tool ? ` data-tool="${x.tool}"` : ` data-key="${x.key}" data-view="proceso"`}><span>${esc(x.p)}</span>${icon(x.tool ? 'open' : 'arrowR', 15)}</button>`).join('')}</div></div>`;
 function psBox() {
   return `<form class="psf" role="search" autocomplete="off"><label class="micro" for="psq">Describí tu problema y te sugerimos qué herramienta de IA usar</label>
   <div class="psbar">${icon('search', 18)}<input id="psq" type="search" enterkeyhint="search" placeholder="Por ejemplo: no encuentro modelos" aria-describedby="psr"><button type="submit" class="psgo" aria-label="Buscar">${icon('next', 18)}</button></div>
@@ -2450,7 +2579,7 @@ const PSI = {
   skill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>'
 };
-const PSZIP = 'UEsDBBQAAAAIAE9mkV3/pX1F4AQAAFsKAAAcAAAAYnVzY2Fkb3ItZGUtbW9kZWxvcy9TS0lMTC5tZI1WTW/cNhC961cMNhfb2BXQj0Oxhxap434AaWvYzQ/gUrNruhSpkJLgzb/JMYccAt98KVD9sb4hKe86CdJevJZIDt+8efNGq9WqcqrlNW2GqFXjw6rhVesbtj5WDUcdTNcb79b0o2wgdmQVaRU67hU1TI3R/fS2ZceRtia0iBHlvZXVjl3DThu1lIM/e7+zTC+CGXlJVvYdHX49MAWO3o6Gg3fElloTW0+dVa5nv0Q8vJreRmzThvGOVHmBI7e+pldRBbr+9eK3y6uLFA8gOg7RO/yaRtEiZdkylQwp+k3guq4XS1p8DKYxO+XK2uthepfQ4rAj1Vmjp3vqcX8HMNwIGtmHxadbo8QBthTGYxHJKRpcQUCdyo9aRU9u4NHX1QpFqZ5lwlERYXOuSHXh9IDLcOizxAvuaMKo3OHU5+6gP4PaqFtUMjONH9Z9vuu4TKWShcQ1QjQSShGWUCqPxTirIZJKj4KhR31QHq1R0BrJPKPnYCgJg9uO36hQregXpZm2ykJIX4KQF5CeaOjcqqHhmq4NObyIoECEoQ22q+N6p/L7cpjTUe+2ZjcEpc107+h7eZFuBK592j8ObEeFOCjqbnC9CigG/e6FSLM12BKX1IJAZOkMYregtk8Pbjc9QBhB3xih9zpxwxxy8pfC/Fc1vXzSOnPVqnNh9ahbCn1xABDfmcdDggaJH2W5x96sMNLD9NaCETpBriAGxN2ofpk7NpJxsQ+D1ujlVAdRrt9L/uRLV7fc+mDU6ZKGqOx8m0PnzXyAZCk+Ki8KeLOmxT9/n0/3aFLo3FrVAs7wn+6A24oHgFmGPKP0MBBZ4/76YVFn5UuWUIPzLVoUBdJSvoB2L5q1ucYILIbkQxCRJMzDjoPoYTeo0MARELlE8fMt/4OV1DXQWA/wobgT0jLB+kMd5lTngm0ee+FEwKvpg7CH/7ZGUgK14kDIAff3vlHxSB9fl8RDBaVcK9mVAHFjmtxoHUjZBOk4q0Z4tqzO5sjHVkQnjwm76aGFn6bOu5NYsg4cVpJDQdJJtMBgpcXqqqDIELHU813vk9Qt9ymM+GYR+uz0Mw17UBCf0CC1woYbDkG1cneSxWZ6iGA0qb50eeKLb+EOFtngGHiXvIX4/LRT6ep+ehda43yUvocT+qcYTuvqm2QPN2oP5rWPh+yiKNlvkNuoIHRxpDXs0sEOTCurornMsbxGVW0DlSajExE9UmmPuEwEqg6CFLjFL2ELXOQ016Suvq3p+SZM70GTZQwJyabF4BIDOmCkkxsVQdN3p1mCRfcqaxDxR4aqm3QCdsWfTspaLAv3C8McZ4svihBQs00dtAfKrjh2HgYUqj8CABf1fXHeXqJkaSLM426Nxjg7+4nhPEjy0xvPzlJpxdlSF87Vl4Z6BWOx03vHeSilMVq+B6Z72QDz3EL880zCJm2HmLz8ZCFQpEp3HUy6L/N28SJpZwudG6FM4qLr/Mc7TwUVfBaZyEjXg7Lg5hyaLW6TvRX/janPB/nOOMzXfepwAZzcVhzSlymTKb7iHdo3jxLjRs6j8GCNS9oKZXmoGLTN43xzIv0glDugK5POpz6DyUFKvg/HxpAUkz5y0uh66cuXjBbjnqtAWRSlwdIRGVVLufGpIaY1tHmhf546bM2Ok+xmAvAH+DrIVvhTMvT/BVBLAQIUAxQAAAAIAE9mkV3/pX1F4AQAAFsKAAAcAAAAAAAAAAAAAACkgQAAAABidXNjYWRvci1kZS1tb2RlbG9zL1NLSUxMLm1kUEsFBgAAAAABAAEASgAAABoFAAAAAA==';
+const PSZIP = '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';
 function psSteps() {
   const st = [['drive', 'Conectá tu Google Drive', 'En Claude, en Configuración › Conectores.'],
               ['folder', 'Elegí tu carpeta de firmados', 'La primera vez, Claude te pregunta cuál es la de tu dependencia.'],
@@ -2462,7 +2591,7 @@ function psZip() { const s = atob(PSZIP), u = new Uint8Array(s.length); for (let
 document.addEventListener('click', (e) => {
   const b = e.target.closest && e.target.closest('.psdl'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
-  const m = b.parentNode.querySelector('.psdlm'), name = 'buscador-de-modelos.zip', blob = psZip();
+  const m = b.parentNode.querySelector('.psdlm'), name = 'buscador-de-dictamenes-y-sentencias.zip', blob = psZip();
   if (DL) { m.textContent = 'Guardando…'; DL.save({filename:name, data:blob}).then(() => { m.textContent = 'Listo: ' + name; }, (er) => { m.textContent = er && er.code === 'declined' ? 'No se guardó.' : 'No se pudo bajar desde acá. Está en la carpeta Mapa, en skills.'; }); return; }
   if (window.claude) { m.textContent = 'Desde acá no se puede bajar. Está en la carpeta Mapa, en skills.'; return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); m.textContent = 'Listo: ' + name;
@@ -2696,7 +2825,7 @@ function frame(now) {
     cx.strokeStyle = `rgba(${ACC},${(.35 * (1 - (r0 - 30) / 160)).toFixed(3)})`; cx.lineWidth = 1;
     cx.beginPath(); cx.arc(HOVPT.x, HOVPT.y, r0, 0, 6.2832); cx.stroke();
   }
-  if (RING && RING.el.isConnected && cx && !still) {
+  if (RING && RING.el.isConnected && cx && !still && REC) {
     const C = RING.C, rr = RING.R, tt = now / 1000;
     cx.globalCompositeOperation = theme === 'dark' ? 'lighter' : 'source-over';
     for (let i = 0; i < DUST.length; i++) {
@@ -2707,12 +2836,12 @@ function frame(now) {
     cx.globalCompositeOperation = 'source-over';
   }
   if (RING && RING.el.isConnected) {
-    const ang = REC ? recAng() : still ? -Math.PI / 2 : -Math.PI / 2 + (now / 12000 % 1) * Math.PI * 2, rr = RING.R, C = RING.C;
+    const ang = REC ? recAng() : -Math.PI / 2, rr = RING.R, C = RING.C;
     const run = RING.el.querySelector('#runner'), tr = RING.el.querySelector('#trail');
     if (run) { run.setAttribute('cx', (C.x + rr * Math.cos(ang)).toFixed(2)); run.setAttribute('cy', (C.y + rr * Math.sin(ang)).toFixed(2)); }
     if (tr && REC) tr.setAttribute('d', ang + Math.PI / 2 > .02 ? arcD(C.x, C.y, rr, -Math.PI / 2, ang) : '');
-    else if (tr && !still) tr.setAttribute('d', arcD(C.x, C.y, rr, ang - .7, ang));
-    const act = REC ? REC.i : Math.round((((ang + Math.PI / 2) / (Math.PI * 2)) % 1) * 6) % 6;
+    else if (tr) tr.setAttribute('d', '');
+    const act = REC ? REC.i : -1;
     if (RING.act !== act) { RING.act = act; RING.el.querySelectorAll('.nd[data-key^="station:"],.nd[data-key^="bstep:"]').forEach((n, i) => n.classList.toggle('sel', i === act && !n.matches(':hover'))); }
   }
   if (!still) requestAnimationFrame(frame);
@@ -2779,7 +2908,7 @@ const TOUR = [
   {r:'lab', k:'Laboral', p:'Dos competencias: ART y Superintendencia.'},
   {r:'laboral', k:'ART', p:'Acá están los modelos de IA que se usan. El primero relevado es Claude.'},
   {r:'claude', k:'Claude · Estandarizados', p:'Los circuitos estandarizados que trabajan con Claude. El primero es el de dictámenes.'},
-  {r:'circuito', k:'Protocolo general', p:'Seis pasos, de que entra el expediente a que se mide.'},
+  {r:'circuito', k:'Protocolo general ART', p:'Seis pasos, de que entra el expediente a que se mide.'},
   {r:'station:0', k:'Paso 01', p:'Ingreso: la persona recibe el expediente; una tarea programada lo suma a la planilla.'},
   {r:'station:1', k:'Paso 02', p:'Redacción: tres automatizaciones ayudan a proyectar; la persona decide el texto final.'},
   {r:'auto:buscador', k:'De cerca', p:'El buscador de modelos trae los dictámenes que resolvieron el mismo planteo.'},
