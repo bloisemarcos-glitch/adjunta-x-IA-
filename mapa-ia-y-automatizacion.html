@@ -1896,7 +1896,7 @@ const BUILD = {
     const {sc, inn} = scene();
     head(inn, {kicker:'Oficina · FGA CAyT', title:'Oficina de IA y Desarrollo de Tecnologías Cuánticas'});
     const g = geom(sc, inn, {lab:240});
-    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:`<span class="tx hubt hub2">Oficina<br>de IA</span>`, ticks:true}, [
+    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:icon('building', narrow() ? 24 : 30), ticks:true}, [
       {key:'lab', r:40, w:240, inner:'<span class="tx kidt kidw">Laboral</span>', cls:'t1', label:'Laboral', aria:'Entrar a Laboral'},
       {key:'ph:cont', r:40, w:240, ic:'plus', cls:'ghostn', label:'Contencioso y Administrativo', sub:val(T)}
     ]);
@@ -1904,9 +1904,9 @@ const BUILD = {
   },
   lab() {
     const {sc, inn} = scene();
-    head(inn, {kicker:'Área · Oficina de IA', title:'Laboral'});
+    head(inn, {title:'Laboral'});
     const g = geom(sc, inn, {lab:240});
-    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:`<span class="tx hubt">Laboral</span>`, ticks:true}, [
+    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:icon('scale', narrow() ? 24 : 30), ticks:true}, [
       {key:'laboral', r:40, w:240, inner:'<span class="tx kidt">ART</span>', cls:'t1', label:'ART', aria:'Entrar a ART'},
       {key:'ph:super', r:40, w:240, ic:'plus', cls:'ghostn', label:'Superintendencia', sub:val(T)}
     ]);
@@ -1914,9 +1914,9 @@ const BUILD = {
   },
   laboral() {
     const {sc, inn} = scene();
-    head(inn, {kicker:'Competencia · Laboral', title:'ART'});
+    head(inn, {title:'ART'});
     const g = geom(sc, inn, {lab:240});
-    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:'<span class="tx hubt">ART</span>', ticks:true}, [
+    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:icon('checks', narrow() ? 24 : 30), ticks:true}, [
       {key:'circuito', r:40, w:240, inner:'<span class="tx kidt">01</span>', cls:'t1', ix:'Circuito 01', label:'Protocolo general ART', aria:'Entrar al protocolo general'},
       {key:'bproto', r:40, w:240, inner:'<span class="tx kidt">02</span>', cls:'t1', ix:'Circuito 02', label:'Protocolo Boulanger', aria:'Entrar al protocolo Boulanger'}
     ]);
@@ -1926,17 +1926,17 @@ const BUILD = {
     const {sc, inn} = scene();
     head(inn, {title:'Plataformas y herramientas de IA'});
     const g = geom(sc, inn, {lab:240});
-    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:'<span class="tx hubt">IA</span>', ticks:true}, PLATS.map((p) =>
+    orbit(inn, g, {btn:false, r:narrow() ? 40 : 56, inner:icon('layers', narrow() ? 24 : 30), ticks:true}, PLATS.map((p) =>
       ({key:`plat:${p.k}`, r:40, w:240, inner:platIn(p, p.k === 'local' ? 38 : 40), cls:'t1', label:p.n, sub:platSub(p), aria:`Ver ${p.n}`})), {center:true});
     return sc;
   },
   plat(s) {
     const p = PLAT[s.p], {sc, inn} = scene();
-    head(inn, {kicker:'Plataformas y herramientas de IA', title:p.n, extra:[facts([['Alcance', esc(platSub(p))], ['Dónde', esc(p.areas.join(', '))], ['Licencia institucional', val(p.lic)], ['Anonimización', val(p.anon)]])].concat(p.nb ? [nbBtn(false)] : [])});
+    head(inn, {title:p.n, extra:[facts([['Alcance', esc(platSub(p))], ['Dónde', esc(p.areas.join(', '))], ['Licencia institucional', val(p.lic)], ['Anonimización', val(p.anon)]])].concat(p.nb ? [nbBtn(false)] : [])});
     const g = geom(sc, inn, {rmax:140, lab:200});
     orbit(inn, g, {btn:false, r:narrow() ? 40 : 52, inner:platIn(p, narrow() ? 36 : 46), ticks:true}, p.items.map((x) => {
-      if (x.key.startsWith('auto:')) { const a = AU[x.key.slice(5)]; return autoNode(a, p.areas.length === 1 ? p.areas[0] : 'Laboral'); }
-      return {key:x.key, view:x.view, r:30, w:200, ic:x.ic, cls:'t1', label:x.n, sub:p.areas.length > 1 ? `${p.areas.length} áreas` : p.areas[0]};
+      if (x.key.startsWith('auto:')) { const a = AU[x.key.slice(5)]; return autoNode(a, p.areas.length === 1 ? '' : 'Laboral'); }
+      return {key:x.key, view:x.view, r:30, w:200, ic:x.ic, cls:'t1', label:x.n, sub:p.areas.length > 1 ? `${p.areas.length} áreas` : ''};
     }));
     return sc;
   },
@@ -1998,7 +1998,7 @@ const BUILD = {
   },
   bproto() {
     const {sc, inn} = scene();
-    head(inn, {cls:'kickonly', kicker:'Circuito 02 · ART', title:'Protocolo Boulanger', extra:[nbBtn()]});
+    head(inn, {cls:'kickonly', kicker:'Circuito 02', title:'Protocolo Boulanger', extra:[nbBtn()]});
     const g = geom(sc, inn, {circle:true, lab:130, rmax:126, noFan:true});
     const svg = inn.querySelector('.lines'), C = g.C, R = g.R; let s = '';
     for (let i = 0; i < (g.fan ? 0 : 120); i++) {
@@ -2019,7 +2019,7 @@ const BUILD = {
   bstep(s) {
     const p = GEM[s.i], {sc, inn} = scene('split');
     sc.classList.add('bstepsc');
-    head(inn, {kicker:`Paso ${s.i} de ${GEM.length - 1} · Protocolo Boulanger`, title:p.n, extra:[`<div class="chips"><span class="chip tag">${logo('gemini', 14)}${esc(p.s)}</span></div>`].concat(s.i >= 1 && s.i <= 4 ? [nbBtn(false)] : [])});
+    head(inn, {kicker:`Paso ${s.i} de ${GEM.length - 1}`, title:p.n, extra:[`<div class="chips"><span class="chip tag">${logo('gemini', 14)}${esc(p.s)}</span></div>`].concat(s.i >= 1 && s.i <= 4 ? [nbBtn(false)] : [])});
     GEMI = s.i;
     const w = mk('div', 'gem bgem');
     w.innerHTML = `<div class="gpanel">${gemPanel()}<div class="gnav">${s.i > 0 ? `<button type="button" class="chip" data-key="bstep:${s.i - 1}">${icon('arrowL', 14)}<span>Paso ${s.i}: ${esc(GEM[s.i - 1].n)}</span></button>` : '<span></span>'}${s.i < GEM.length - 1 ? `<button type="button" class="chip" data-key="bstep:${s.i + 1}"><span>Paso ${s.i + 1}: ${esc(GEM[s.i + 1].n)}</span>${icon('arrowR', 14)}</button>` : ''}</div></div>`;
@@ -2064,7 +2064,7 @@ const BUILD = {
   },
   circuito() {
     const {sc, inn} = scene(), sv = saving(TOTAL);
-    head(inn, {cls:'kickonly', kicker:'Circuito 01 · Estandarizados', title:'Protocolo general ART'});
+    head(inn, {cls:'kickonly', kicker:'Circuito 01', title:'Protocolo general ART'});
     const g = geom(sc, inn, {circle:true, lab:130, rmax:126, noFan:true});
     const svg = inn.querySelector('.lines'), C = g.C, R = g.R; let s = '';
     for (let i = 0; i < (g.fan ? 0 : 120); i++) {
@@ -2085,7 +2085,7 @@ const BUILD = {
   },
   station(s) {
     const st = ST[s.i], {sc, inn} = scene();
-    head(inn, {kicker:`Paso ${two(s.i + 1)} de 06 · Circuito de dictámenes`, title:st.n,
+    head(inn, {kicker:`Paso ${two(s.i + 1)} de 06`, title:st.n,
       extra:st.a.length ? [] : [`<p class="note">${esc(st.note)}</p>`]});
     const g = geom(sc, inn, {rmax:140, lab:180});
     const kids = st.a.map((id) => autoNode(AU[id]));
